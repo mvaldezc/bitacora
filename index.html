@@ -83,7 +83,9 @@
     border-bottom:1px solid var(--linea);
   }
   .cabecera[hidden]{display:none;}
-  .cab-interior{max-width:660px;margin:0 auto;padding:8px 16px 9px;}
+  /* Arriba deja 20 px, igual que los títulos de las otras pantallas: en
+     iOS 26 la franja justo debajo de la barra de estado se ve difuminada. */
+  .cab-interior{max-width:660px;margin:0 auto;padding:20px 16px 9px;}
   .cab-vista{padding:20px 0 4px;}
   .cab-vista h1{font-family:var(--display);font-weight:700;font-size:29px;line-height:1;text-transform:uppercase;margin:0;}
   .cab-vista .sub{font-size:13.5px;color:var(--texto-suave);margin:6px 0 14px;}
@@ -1661,7 +1663,7 @@ document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==
    cierra, se devuelve la página a su sitio. Lo de dentro no se mueve. */
 /* Medidas de la pantalla, para diagnosticar desde una captura si la
    barra de abajo queda fuera de su sitio. */
-const VERSION_APP = "v26";
+const VERSION_APP = "v27";
 function diagPantalla(){
   const el=document.getElementById("diag-pantalla"); if(!el) return;
   const sonda=document.createElement("div");
