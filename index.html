@@ -65,7 +65,7 @@
      position:fixed lo evitaba, pero en la app instalada dejaba una franja
      vacía abajo: el alto correcto es el de 100dvh.) */
   html{background:var(--fondo);}
-  html,body{margin:0;padding:0;height:100%;overflow:hidden;overscroll-behavior:none;}
+  html,body{margin:0;padding:0;height:100%;height:100dvh;max-height:100dvh;overflow:hidden;overscroll-behavior:none;}
   body{
     background:var(--fondo); color:var(--texto); font-family:var(--cuerpo);
     font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;
@@ -616,6 +616,7 @@
         </div>
       </div>
     </details>
+    <p class="nota" id="diag-pantalla" style="margin-top:22px;font-family:var(--mono);font-size:11px;line-height:1.6"></p>
   </section>
 
   <div class="estado" id="estado"></div>
@@ -1658,6 +1659,26 @@ document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==
    donde escribes, y a veces no la regresa al cerrar el teclado: la barra
    de abajo queda subida. Al soltar un campo, y cuando el teclado se
    cierra, se devuelve la página a su sitio. Lo de dentro no se mueve. */
+/* Medidas de la pantalla, para diagnosticar desde una captura si la
+   barra de abajo queda fuera de su sitio. */
+const VERSION_APP = "v26";
+function diagPantalla(){
+  const el=document.getElementById("diag-pantalla"); if(!el) return;
+  const sonda=document.createElement("div");
+  sonda.style.cssText="position:absolute;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)";
+  document.body.appendChild(sonda);
+  const cs=getComputedStyle(sonda), arriba=parseFloat(cs.paddingTop)||0, abajo=parseFloat(cs.paddingBottom)||0;
+  sonda.remove();
+  const vv=window.visualViewport, barra=document.querySelector(".barra-pestanas");
+  const b=barra?barra.getBoundingClientRect():{bottom:0};
+  const ios=(navigator.userAgent.match(/OS (\d+)_(\d+)/)||[]).slice(1).join(".");
+  const inst=(window.navigator.standalone||matchMedia("(display-mode: standalone)").matches)?"instalada":"navegador";
+  el.textContent="Bitácora "+VERSION_APP+" · iOS "+(ios||"—")+" · "+inst+
+    " · pantalla "+screen.height+" · ventana "+innerHeight+
+    " · visible "+(vv?Math.round(vv.height):"—")+" (desplazada "+(vv?Math.round(vv.offsetTop):"—")+")"+
+    " · página "+Math.round(document.body.getBoundingClientRect().height)+" · scroll "+Math.round(scrollY)+
+    " · barra termina en "+Math.round(b.bottom)+" · márgenes "+Math.round(arriba)+"/"+Math.round(abajo);
+}
 function reacomodar(){
   const a=document.activeElement;
   if(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
@@ -1666,9 +1687,6 @@ function reacomodar(){
   if(document.body.scrollTop) document.body.scrollTop=0;
 }
 document.addEventListener("focusout",()=>setTimeout(reacomodar,60));
-if(window.visualViewport) window.visualViewport.addEventListener("resize",()=>setTimeout(reacomodar,60));
-window.addEventListener("pageshow",reacomodar);
-window.addEventListener("orientationchange",()=>setTimeout(reacomodar,300));
 
 /* ============ Temporizador de descanso ============
    Su estado vive fuera del DOM, así que sobrevive a cada redibujado. */
@@ -1732,6 +1750,7 @@ function arrancarTimer(seg){
 let vistaActual="hoy";
 function irAVista(v){
   vistaActual=v;
+  if(v==="ajustes") setTimeout(diagPantalla,50);
   ["hoy","progreso","guia","ajustes"].forEach(x=>{
     document.getElementById("vista-"+x).hidden = (x!==v);
   });

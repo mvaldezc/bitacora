@@ -1,6 +1,6 @@
 /* Bitácora de entrenamiento — funcionamiento sin conexión.
    Sube el número de VERSION cada vez que cambies index.html para forzar la actualización. */
-const VERSION = "bitacora-v2";   /* se sube con cada versión que cambie la estructura: limpia la caché vieja */
+const VERSION = "bitacora-v3";   /* se sube con cada versión que cambie la estructura: limpia la caché vieja */
 const NUCLEO = [
   "./",
   "./index.html",
