@@ -56,20 +56,26 @@
   }
 
   *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
+  /* Estructura de app: la página entera mide lo que la pantalla, y solo
+     se desplaza la zona central. La barra de pestañas no está "fijada"
+     (position:fixed): es la última fila del diseño, así que no hay nada
+     que el iPhone pueda recolocar al cambiar de pestaña. */
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;}
   body{
     background:var(--fondo); color:var(--texto); font-family:var(--cuerpo);
     font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;
-    padding:0 0 calc(66px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;height:100vh;height:100dvh;
+    padding-top:env(safe-area-inset-top);box-sizing:border-box;
   }
+  #desplaza{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+    padding-bottom:24px;}
   .envoltorio{max-width:660px;margin:0 auto;padding:0 16px;}
 
   /* ---------- Cabecera fija ---------- */
   .cabecera{
-    position:sticky;top:0;z-index:15;
-    background:var(--fondo);backdrop-filter:blur(10px);
+    flex:none;z-index:15;
+    background:var(--fondo);
     border-bottom:1px solid var(--linea);
-    padding-top:env(safe-area-inset-top);
   }
   .cabecera[hidden]{display:none;}
   .cab-interior{max-width:660px;margin:0 auto;padding:8px 16px 9px;}
@@ -143,6 +149,9 @@
   .ej-guardado.ver{opacity:1;}
   .fila-campos{display:flex;gap:7px;align-items:center;margin-top:9px;flex-wrap:wrap;}
   .grupo{display:flex;align-items:center;gap:5px;}
+  .campos-carrera{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .campos-carrera .grupo{flex-direction:column;align-items:stretch;gap:4px;text-align:center;}
+  .campos-carrera .campo{width:100%;box-sizing:border-box;text-align:center;}
   .etq{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-suave);}
   input.campo{
     height:var(--toque);width:66px;background:var(--superficie-alta);border:1px solid var(--linea);
@@ -161,7 +170,7 @@
   }
 
   /* ---------- Calentamiento ---------- */
-  details.calentar{background:transparent;background:color-mix(in srgb,var(--fuerza) 8%,transparent);border:1px dashed var(--fuerza);border-radius:9px;padding:9px 12px;margin:0 0 14px;}
+  details.calentar{background:transparent;background:color-mix(in srgb,var(--fuerza) 8%,transparent);border:1px dashed var(--fuerza);border-radius:9px;padding:9px 12px;margin:14px 0;}
   details.calentar>summary{
     font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--fuerza);
     cursor:pointer;list-style:none;min-height:26px;display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -205,7 +214,6 @@
   button.accion.principal.pesas{background:var(--fuerza);border-color:var(--fuerza);color:var(--sobre);}
   button.accion[data-hecho="si"]{background:transparent;color:var(--hecho);border-color:var(--hecho);}
 
-  .bloque-correr{font-family:var(--mono);font-size:19px;line-height:1.35;padding:8px 0 2px;}
   .detalle-correr{font-size:14.5px;color:var(--texto-suave);margin:6px 0 0;}
   .vacio{text-align:center;padding:22px 8px;}
   .vacio .grande{font-family:var(--display);text-transform:uppercase;font-size:25px;margin:0 0 4px;}
@@ -213,14 +221,12 @@
 
   /* ---------- Avisos ---------- */
   .banda{border-radius:9px;padding:11px 12px;margin-top:14px;font-size:14px;line-height:1.45;}
+  .banda.futuro{background:transparent;border:1px dashed var(--linea);color:var(--texto-suave);margin-bottom:4px;}
   .banda.descarga{background:transparent;background:color-mix(in srgb,var(--fuerza) 11%,transparent);border:1px solid var(--fuerza);}
   .banda.alerta{background:transparent;background:color-mix(in srgb,var(--alerta) 11%,transparent);border:1px solid var(--alerta);}
   .banda strong{color:var(--texto);}
 
   /* ---------- Secciones ---------- */
-  .seccion{margin-top:30px;}
-  .seccion > h2{font-size:22px;margin-bottom:2px;}
-  .seccion .sub{font-size:13.5px;color:var(--texto-suave);margin:0 0 12px;}
   details{border-top:1px solid var(--linea);padding:13px 0 3px;}
   summary{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-suave);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:34px;}
   summary::-webkit-details-marker{display:none;}
@@ -242,11 +248,6 @@
   }
   .pestanas button[aria-pressed="true"]{background:var(--superficie-alta);color:var(--texto);border-color:var(--texto-suave);}
 
-  /* ---------- Cuadrícula de carreras ---------- */
-  .cuadricula{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px;}
-  .casilla{aspect-ratio:1;border-radius:6px;border:1px solid var(--linea);background:var(--superficie);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--texto-suave);}
-  .casilla.completa{background:var(--carrera);border-color:var(--carrera);color:var(--sobre);font-weight:600;}
-  .casilla.actual{border-color:var(--texto);color:var(--texto);}
 
   .lista-ref{margin:0 0 16px;}
   .lista-ref h3{font-family:var(--display);text-transform:uppercase;font-size:17px;margin:0 0 6px;letter-spacing:.02em;}
@@ -291,7 +292,7 @@
 
   /* ---------- Barra de pestañas ---------- */
   .barra-pestanas{
-    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    flex:none;z-index:30;
     display:grid;grid-template-columns:repeat(4,1fr);
     background:var(--fondo);backdrop-filter:blur(10px);
     border-top:1px solid var(--linea);
@@ -356,13 +357,6 @@
   }
 
   /* ---------- Descanso dentro de la sesión ---------- */
-  .fila-descanso{display:flex;gap:7px;align-items:center;margin-top:11px;}
-  .fila-descanso .etq{flex:none;}
-  .fila-descanso button{
-    flex:1;min-height:40px;border-radius:9px;cursor:pointer;
-    background:var(--superficie-alta);border:1px solid var(--linea);color:var(--carrera);
-    font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;
-  }
 
   /* ---------- Cómo se hace cada ejercicio ---------- */
   details.tecnica{
@@ -429,6 +423,7 @@
   </div>
 </div>
 
+<div id="desplaza">
 <div class="envoltorio">
 
   <!-- ============ HOY ============ -->
@@ -444,7 +439,11 @@
   <section class="vista" id="vista-progreso" hidden>
     <header class="cab-vista"><h1>Progreso</h1><p class="sub">Lo que muestran tus propios datos.</p></header>
 
-    <p class="rotulo-g">Kilómetros por sesión de carrera</p>
+    <p class="rotulo-g">Carreras</p>
+    <div class="pestanas" role="group" aria-label="Qué medir en las carreras">
+      <button data-metrica-carrera="km" aria-pressed="true">Kilómetros</button>
+      <button data-metrica-carrera="min" aria-pressed="false">Minutos trotando</button>
+    </div>
     <div id="g-carrera"></div>
     <p class="nota" id="g-carrera-txt"></p>
 
@@ -488,7 +487,7 @@
       <summary>Cómo está hecha cada sesión</summary>
       <div class="contenido">
         <p class="nota">Todas siguen el mismo orden: calentamiento con movilidad, ejercicios principales, complementarios, de estabilidad y estiramiento. Lo que más exige va primero, cuando estás fresco. Cada ejercicio va numerado y lleva dos etiquetas: su grupo muscular, con el color de su zona del cuerpo, y su tipo con el descanso que le toca.</p>
-        <p class="nota"><strong style="color:var(--texto)">Colores por zona:</strong> <span style="color:var(--r-empuje)">naranja</span>, empuje (pecho, hombro, tríceps); <span style="color:var(--r-traccion)">azul</span>, tracción (espalda, hombro posterior, trapecio, bíceps, antebrazo); <span style="color:var(--r-delante)">violeta</span>, pierna de delante (cuádriceps, aductores, espinilla, flexores de cadera); <span style="color:var(--r-atras)">rosa</span>, pierna de atrás y cadera (glúteo, parte de atrás del muslo, abductores, gemelo, espalda baja); <span style="color:var(--r-tronco)">verde</span>, tronco y equilibrio.</p>
+        <p class="nota"><strong style="color:var(--texto)">Colores por zona:</strong> <span style="color:var(--r-empuje)">naranja</span>, empuje (pecho, hombro, tríceps); <span style="color:var(--r-traccion)">azul</span>, tracción (espalda, hombro posterior, trapecio, bíceps, antebrazo); <span style="color:var(--r-delante)">violeta</span>, pierna de delante (cuádriceps, aductores, espinilla, flexores de cadera); <span style="color:var(--r-atras)">rosa</span>, pierna de atrás y cadera (glúteo, isquiotibiales (parte de atrás del muslo), abductores, gemelo, espalda baja); <span style="color:var(--r-tronco)">verde</span>, tronco y equilibrio.</p>
         <p class="nota" style="margin-top:18px"><strong style="color:var(--fuerza)">LAS ETIQUETAS · Para qué sirve cada ejercicio</strong></p>
         <p class="nota"><strong style="color:var(--texto)">Principal:</strong> mueve varias articulaciones y muchos músculos a la vez, como la sentadilla, el press o el remo. Admite las cargas más altas y es lo que más fuerza construye. Descanso de 2 minutos.</p>
         <p class="nota"><strong style="color:var(--texto)">Complementario:</strong> mueve una sola articulación para trabajar un músculo concreto que los principales no cubren del todo, como el curl femoral o las elevaciones laterales. Menos peso, más repeticiones, 60–90 segundos de descanso.</p>
@@ -523,8 +522,9 @@
         <p class="nota"><strong style="color:var(--texto)">Por qué martes y viernes, después de pierna:</strong> tus piernas ya trabajan con el baile del lunes y el miércoles. Juntar pierna y carrera el mismo día deja el jueves, el sábado y el domingo libres de verdad para ellas. Hacer fuerza y carrera el mismo día no perjudica la ganancia de fuerza ni de músculo; lo que se resiente es la fuerza explosiva, y separar las dos cosas 3 horas lo reduce.</p>
         <p class="nota"><strong style="color:var(--texto)">Cómo hacerlo:</strong> primero las pesas, después la carrera, a ritmo de conversación. Si marcas «Dura» dos carreras seguidas en día de pierna, pasa esa carrera al jueves, después del torso.</p>
         <p class="nota"><strong style="color:var(--texto)">Por qué el objetivo es en minutos y no en kilómetros:</strong> un objetivo en distancia te empuja a apurar el paso. Uno en tiempo mantiene el esfuerzo estable. La distancia llega sola.</p>
-        <p class="nota"><strong style="color:var(--texto)">Por qué algunas sesiones bajan el volumen:</strong> en las sesiones 11 y 15 cambia la estructura (intervalos más largos, y después trote continuo). Cuando cambia la estructura se recorta un poco el total.</p>
-        <p class="nota"><strong style="color:var(--texto)">Si una sesión salió dura:</strong> márcala así y la repites en vez de avanzar. Repetir no es retroceder; es lo que evita que el plan corra más rápido que tu cuerpo.</p>
+        <p class="nota"><strong style="color:var(--texto)">Intervalos a tu medida:</strong> anotas lo que de verdad hiciste —minutos de trote, minutos de caminata y cuántas veces lo repetiste— y cómo se sintió. Una carrera continua es caminata 0 y una repetición. Los martes y viernes la tarjeta aparece sola; cualquier otro día, toca «Hoy corrí · anotarla». Las velocidades de trote y caminata también se anotan en cada carrera (se copian de la anterior) y solo sirven para calcular los km: mantenlas fijas mientras crece el tiempo.</p>
+        <p class="nota"><strong style="color:var(--texto)">Cómo avanza la sugerencia:</strong> solo si la anterior fue cómoda, y con un único cambio pequeño: primero una repetición más (sin pasar de 32 min de sesión); si no cabe, un minuto menos de caminata; con caminatas de 1 min, intervalos de trote un minuto más largos; y al llegar a 25 min de trote con pausas cortas, continuo, sumando 2 min cada vez. Nunca baja el trote total y respeta la estructura que estés usando.</p>
+        <p class="nota"><strong style="color:var(--texto)">Si salió justa o dura:</strong> la sugerencia repite lo mismo. Repetir no es retroceder; es lo que evita que el plan corra más rápido que tu cuerpo. En Progreso, las carreras duras se ven en otro color: varias seguidas son señal de fatiga.</p>
       </div>
     </details>
 
@@ -556,7 +556,7 @@
       <summary>Descarga y tu historial</summary>
       <div class="contenido">
         <p class="nota"><strong style="color:var(--texto)">Semana de descarga:</strong> cada seis semanas, aproximadamente. Se recorta el volumen, no el peso: dos series en vez de tres, con el peso casi igual (un 10–15 % menos). Las carreras mantienen los días pero se acortan un 40 %. La adaptación se acumula lento y se va lento; la fatiga se acumula rápido y se va rápido, así que esta semana limpia la fatiga y deja intacto lo construido.</p>
-        <p class="nota"><strong style="color:var(--texto)">Tu historial no depende del plan:</strong> cada peso se guarda con el ejercicio, no con el día ni el programa. Si cambias la sesión de un día o sustituyes un ejercicio, nada se pierde: lo que no esté en tu rutina actual aparece en Progreso bajo «Fuera de tu rutina actual».</p>
+        <p class="nota"><strong style="color:var(--texto)">Tu historial no depende del plan:</strong> cada peso se guarda con el ejercicio, no con el día ni el programa. Si cambias la sesión de un día o sustituyes un ejercicio, nada se pierde: en Progreso todo se ordena por grupo muscular, y lo que no esté en tu rutina actual sigue ahí, marcado «fuera de la rutina».</p>
       </div>
     </details>
 
@@ -565,17 +565,19 @@
 
   <!-- ============ AJUSTES ============ -->
   <section class="vista" id="vista-ajustes" hidden>
-    <header class="cab-vista"><h1>Ajustes</h1><p class="sub">De aquí sale todo lo que la bitácora calcula.</p></header>
-
-    <p class="nota" style="margin-top:0">Sin esto te propondría pesos que no puedes armar, como 47,5 kg cuando tus discos más chicos son de 5.</p>
+    <header class="cab-vista"><h1>Ajustes</h1><p class="sub">Aspecto, tu gimnasio y tu respaldo.</p></header>
 
     <p class="rotulo-g" style="margin-top:4px">Aspecto</p>
     <div class="temas" id="temas"></div>
     <p class="nota" style="margin-top:0" id="tema-desc"></p>
 
-    <p class="rotulo-g" style="margin-top:26px">Discos que hay en tu gimnasio (kg, por unidad)</p>
+    <details id="det-gimnasio" style="margin-top:24px">
+      <summary>Pesos de tu gimnasio</summary>
+      <div class="contenido">
+    <p class="nota" style="margin-top:0">Sirven para que el aviso de subir de peso proponga solo pesos que puedes armar y para el desglose por lado. Si tu gimnasio es estándar, no hace falta tocarlos.</p>
+    <p class="rotulo-g" style="margin-top:14px">Discos (kg, por unidad)</p>
     <div class="chips" id="chips-discos"></div>
-    <p class="nota" style="margin-top:0">Los discos se ponen de a pares, uno de cada lado. El disco más chico que marques define el salto mínimo: si el menor es de 5, el peso solo puede subir de 10 en 10.</p>
+    <p class="nota" style="margin-top:0">Los discos se ponen de a pares, uno de cada lado. El disco más chico que marques define el salto mínimo: si el menor es de 5, el peso solo puede subir de 10 en 10. Sin esto te propondría pesos que no puedes armar, como 47,5 kg.</p>
 
     <div class="ajuste" style="margin-top:18px">
       <label>Peso de la barra<small>La olímpica pesa 20 kg. Las barras cortas o de Smith varían: si hay una etiqueta, úsala.</small></label>
@@ -589,17 +591,9 @@
       <label>Salto entre placas de máquina<small>Lo que sube al mover el pin una posición. Suele ser 5 kg.</small></label>
       <input id="aj-maquina" inputmode="decimal">
     </div>
+      </div>
+    </details>
 
-    <p class="rotulo-g" style="margin-top:22px">Ritmo al correr</p>
-    <div class="ajuste">
-      <label>Velocidad al trotar (km/h)<small>La de la caminadora. Si corres en la calle, deja 7,5.</small></label>
-      <input id="aj-vtrote" inputmode="decimal">
-    </div>
-    <div class="ajuste">
-      <label>Velocidad al caminar (km/h)<small>La de las pausas. Caminar rápido son unos 5 km/h.</small></label>
-      <input id="aj-vcamina" inputmode="decimal">
-    </div>
-    <p class="nota" style="margin-top:0">Con estos dos números se calcula la distancia: minutos de trote por tu velocidad de trote, más minutos de caminata por tu velocidad de caminata. Nada se estima.</p>
 
     <details id="det-respaldo" style="margin-top:24px">
       <summary>Respaldo, diagnóstico y borrado</summary>
@@ -620,6 +614,7 @@
   </section>
 
   <div class="estado" id="estado"></div>
+</div>
 </div>
 
 <!-- Temporizador flotante: solo aparece cuando corre -->
@@ -655,34 +650,18 @@ const CAL = {
     d:"Hasta respirar un poco más fuerte y sentir calor. No es entrenamiento: no debe cansarte."},
   elevarBrazo:{t:"<b>Elevar</b> · 5-8 min de bici, elíptica o remo",
     d:"Hasta respirar un poco más fuerte y sentir calor. No debe cansarte."},
-  sentadillaSin:{t:"10 sentadillas sin peso",
-    d:"Baja y sube sin nada en las manos, con los brazos al frente para equilibrar."},
-  circCadera:{t:"10 círculos de cadera por lado",
-    d:"De pie y sujetándote de algo, dibuja círculos amplios con la rodilla, como abriendo la cadera hacia afuera."},
   balanceo:{t:"10 balanceos de pierna por lado",
     d:"Sujétate de algo y deja que una pierna oscile adelante y atrás, suelta y sin forzar el rango."},
   tobilloPared:{t:"Tobillo contra la pared, 10 por lado",
     d:"Pie a un palmo de la pared; lleva la rodilla hasta tocarla sin despegar el talón del suelo. Prepara el tobillo para la sentadilla y la prensa."},
   puenteGluteo:{t:"12 puentes de glúteo",
     d:"Boca arriba, rodillas dobladas y pies apoyados: sube la cadera apretando los glúteos y baja despacio."},
-  pasosBanda:{t:"10 pasos laterales con banda por lado",
-    d:"Banda elástica alrededor de las rodillas o los tobillos; en media sentadilla, da pasos de lado sin llegar a juntar los pies."},
   bisagra:{t:"10 bisagras de cadera",
     d:"De pie, lleva la cadera hacia atrás dejando que el torso baje con la espalda recta, y vuelve. Es el peso muerto rumano sin peso."},
   gatoCamello:{t:"8 gato-camello",
     d:"A cuatro apoyos: redondea la espalda hacia arriba como un gato y después húndela suavemente. Suelta la columna antes de cargarla."},
-  circBrazos:{t:"15 círculos de brazos por lado",
-    d:"Brazo estirado dibujando círculos: empieza pequeños y ve agrandándolos."},
   dislocaciones:{t:"10 dislocaciones de hombro con palo o banda",
     d:"Sujeta un palo de escoba o una banda con las manos MUY separadas y pásalo por encima de la cabeza hacia atrás sin doblar los codos. Si tira demasiado, separa más las manos. El nombre asusta, el movimiento no: solo abre el hombro."},
-  rotTorso:{t:"10 rotaciones de torso sentado",
-    d:"Sentado y erguido, gira el tronco a un lado y al otro sin mover la cadera."},
-  circMuneca:{t:"10 círculos de muñeca por lado",
-    d:"Gira las muñecas en los dos sentidos, con las manos sueltas o entrelazadas."},
-  aperturasBanda:{t:"15 aperturas con banda",
-    d:"Banda al frente con los brazos estirados: sepárala llevando las manos hacia los lados hasta abrir el pecho."},
-  rotExterna:{t:"12 rotaciones externas de hombro por lado",
-    d:"Codo pegado al costado y doblado a 90°; gira el antebrazo hacia afuera contra una banda. Despierta los músculos pequeños que sostienen el hombro en su sitio."},
   rotToracica:{t:"Rotación torácica a cuatro apoyos · 8 por lado",
     d:"A cuatro apoyos, una mano detrás de la cabeza: gira el codo hacia el techo siguiendo con la mirada, y vuelve. Mueve la parte alta de la espalda, no la cadera."},
   rotExternaLigera:{t:"Rotación externa con banda, ligera · 15 por brazo",
@@ -691,8 +670,6 @@ const CAL = {
     d:"Sentado en el suelo, una pierna doblada delante y la otra doblada al lado, las dos rodillas en ángulo recto. Gira las dos rodillas al otro lado sin usar las manos si puedes. Mueve la cadera en sus dos rotaciones."},
   equilibrioCorto:{t:"Equilibrio a una pierna · 20 s por pierna",
     d:"Un minuto de práctica antes de las piernas: lo que hace eficaz al equilibrio es repetirlo seguido."},
-  facePullSuave:{t:"12 face pull con poco peso",
-    d:"El mismo ejercicio de la sesión pero muy ligero, solo para activar la espalda alta antes de empujar."}
 };
 
 /* ============ Banco de ejercicios ============
@@ -727,7 +704,8 @@ const BANCO = {};
   ["peso-muerto-rumano",             "Peso muerto rumano",             "barra",    "reps",   "isquios",         "principal",      "dinamico"],
   ["bisagra-de-cadera-con-mancuerna","Bisagra de cadera con mancuerna","mancuerna","reps",   "isquios",         "principal",      "dinamico"],
   ["peso-muerto-rumano-a-una-pierna","Peso muerto rumano a una pierna","corporal", "reps",   "isquios",         "principal",      "dinamico"],
-  ["curl-femoral-en-maquina",        "Curl femoral en máquina",        "maquina",  "reps",   "isquios",         "complementario", "dinamico"],
+  ["curl-femoral-en-maquina",        "Curl femoral tumbado",           "maquina",  "reps",   "isquios",         "complementario", "dinamico"],
+  ["curl-femoral-sentado",           "Curl femoral sentado",           "maquina",  "reps",   "isquios",         "complementario", "dinamico"],
 
   ["puente-de-gluteos-con-peso",     "Puente de glúteos con peso",     "barra",    "reps",   "gluteo",          "principal",      "dinamico"],
   ["puente-de-gluteos",              "Puente de glúteos",              "corporal", "reps",   "gluteo",          "complementario", "dinamico"],
@@ -759,6 +737,14 @@ const BANCO = {};
   ["elevaciones-laterales",          "Elevaciones laterales",          "mancuerna","reps",   "hombro",          "complementario", "dinamico"],
   ["face-pull",                      "Face pull",                      "maquina",  "reps",   "hombro-posterior","estabilidad",    "dinamico"],
   ["elevacion-en-y",                 "Elevación en Y",                 "mancuerna","reps",   "hombro-posterior","estabilidad",    "dinamico"],
+  ["dominadas-asistidas",            "Dominadas asistidas",            "asistida", "reps",   "espalda",         "principal",      "dinamico"],
+  ["remo-con-mancuerna-a-un-brazo",  "Remo con mancuerna a un brazo",  "mancuerna","reps",   "espalda",         "principal",      "dinamico"],
+  ["extension-de-triceps-sobre-la-cabeza","Extensión de tríceps sobre la cabeza","mancuerna","reps","triceps",     "complementario", "dinamico"],
+  ["elevacion-de-rodillas-tumbado",  "Elevación de rodillas tumbado",  "corporal", "reps",   "flexores-cadera", "estabilidad",    "dinamico"],
+  ["extension-de-espalda-en-el-suelo","Extensión de espalda en el suelo","corporal","reps",   "espalda-baja",    "complementario", "dinamico"],
+  ["hip-thrust-en-maquina",          "Hip thrust en máquina",          "maquina",  "reps",   "gluteo",          "principal",      "dinamico"],
+  ["elevaciones-laterales-en-polea", "Elevaciones laterales en polea", "maquina",  "reps",   "hombro",          "complementario", "dinamico"],
+  ["aperturas-invertidas-en-polea",  "Aperturas invertidas en polea",  "maquina",  "reps",   "hombro-posterior","complementario", "dinamico"],
   ["rotacion-externa-con-banda",     "Rotación externa con banda",     "banda",    "reps",   "hombro-posterior","estabilidad",    "dinamico"],
   ["encogimientos-con-mancuernas",   "Encogimientos con mancuernas",   "mancuerna","reps",   "trapecio",        "complementario", "dinamico"],
 
@@ -798,11 +784,14 @@ const FACIL = {
   "zancadas-con-mancuernas":"paso-arriba-a-banco",
   "elevacion-de-talones":"elevacion-de-talones-sin-peso",
   "elevacion-de-talones-sentado":"elevacion-de-talones-sin-peso",
-  "abduccion-de-cadera-en-maquina":"abduccion-tumbado-de-lado"
+  "abduccion-de-cadera-en-maquina":"abduccion-tumbado-de-lado",
+  "hip-thrust-en-maquina":"puente-de-gluteos",
+  "elevacion-de-rodillas-colgado":"elevacion-de-rodillas-tumbado",
+  "extension-de-espalda-a-45":"extension-de-espalda-en-el-suelo"
 };
 
 const GRUPOS = {
-  cuadriceps:"Cuádriceps", isquios:"Parte de atrás del muslo", gluteo:"Glúteo",
+  cuadriceps:"Cuádriceps", isquios:"Isquiotibiales", gluteo:"Glúteo",
   abductores:"Abductores de cadera", aductores:"Aductores de cadera",
   gemelo:"Gemelo y sóleo", espinilla:"Espinilla", "espalda-baja":"Espalda baja",
   pecho:"Pecho", espalda:"Espalda", hombro:"Hombro", "hombro-posterior":"Hombro posterior y manguito",
@@ -822,7 +811,6 @@ const REGION = {
   isquios:"atras", gluteo:"atras", abductores:"atras", gemelo:"atras", "espalda-baja":"atras",
   tronco:"tronco", equilibrio:"tronco"
 };
-const CONTRACCIONES = { dinamico:"Dinámico", isometrico:"Isométrico" };
 const CAL_APROX={t:"<b>Aproximación</b> · antes de cada ejercicio principal con carga",
   d:"2–3 series ligeras subiendo poco a poco hasta tu peso de trabajo. No se anotan y no deben cansarte."};
 const ORDEN_BLOQUES = ["principal","complementario","estabilidad"];
@@ -853,7 +841,7 @@ const EST = {
     d:"Brazo estirado al frente; con la otra mano lleva los dedos hacia atrás, y después el dorso de la mano hacia ti."},
   cuadriceps:{t:"Cuádriceps de pie · 30 s por lado",
     d:"Lleva el talón al glúteo sujetando el tobillo, rodillas juntas y cadera ligeramente hacia adelante."},
-  isquios:{t:"Parte de atrás del muslo · 30 s por lado",
+  isquios:{t:"Isquiotibiales · 30 s por lado",
     d:"Talón apoyado en un banco bajo y pierna estirada; inclina el torso desde la cadera con la espalda recta."},
   flexorCadera:{t:"Flexor de cadera en zancada · 30 s por lado",
     d:"Rodilla de atrás en el suelo; aprieta el glúteo de esa pierna y lleva la cadera un poco hacia adelante sin arquear la espalda."},
@@ -901,7 +889,7 @@ const S_BASE = {
       {ej:"peso-muerto-rumano",           series:3, rMin:8,  rMax:10, nota:"Espalda recta, rango corto"},
       {ej:"paso-arriba-a-banco",          series:2, rMin:8,  rMax:10, nota:"Por pierna · sin impulso del pie de abajo"},
       {ej:"extension-de-cuadriceps",      series:2, rMin:12, rMax:15, nota:"Sin impulso"},
-      {ej:"curl-femoral-en-maquina",      series:2, rMin:10, rMax:12, nota:"Baja el peso despacio"},
+      {ej:"curl-femoral-sentado",         series:2, rMin:10, rMax:12, nota:"Baja el peso despacio"},
       {ej:"abduccion-de-cadera-en-maquina",series:2,rMin:12, rMax:15, nota:"Sin balancear el tronco"},
       {ej:"aduccion-de-cadera-en-maquina",series:2, rMin:12, rMax:15, nota:"Recorrido cómodo, sin forzar la apertura"},
       {ej:"elevacion-de-talones",         series:3, rMin:12, rMax:15, nota:"De pie · pausa arriba"},
@@ -921,16 +909,15 @@ const S_BASE = {
       {ej:"extension-de-triceps-en-polea",series:2, rMin:10, rMax:12, nota:"Solo se mueve el antebrazo"},
       {ej:"curl-de-muneca-invertido",     series:2, rMin:15, rMax:20, nota:"Peso ligero"},
       {ej:"face-pull",                    series:2, rMin:15, rMax:15, nota:"Codos a la altura de los hombros"},
-      {ej:"elevacion-de-rodillas-colgado",series:2, rMin:8,  rMax:12, nota:"Sin balanceo"},
-      {ej:"colgarse-de-la-barra",         series:3, rMin:20, rMax:40, nota:"Hombros activos, no colgado del todo"}]},
+      {ej:"elevacion-de-rodillas-colgado",series:3, rMin:8,  rMax:12, nota:"Sin balanceo · al acabar, sigue colgado 10–20 s"}]},
   pieB:{titulo:"Pierna B · Prensa y cadera",
     calentar:[CAL.elevarPierna,CAL.bisagra,CAL.tobilloPared,CAL.puenteGluteo,CAL.equilibrioCorto],
     estirar:[EST.cuadriceps,EST.gluteo,EST.isquios,EST.gemelo],
     items:[
       {ej:"prensa-de-piernas",            series:3, rMin:10, rMax:12, nota:"Rodillas alineadas con los pies"},
-      {ej:"puente-de-gluteos-con-peso",   series:3, rMin:10, rMax:12, nota:"Aprieta 1 s arriba"},
+      {ej:"hip-thrust-en-maquina",        series:3, rMin:10, rMax:12, nota:"Aprieta 1 s arriba"},
       {ej:"zancadas-con-mancuernas",      series:2, rMin:10, rMax:10, nota:"Por pierna · torso erguido"},
-      {ej:"curl-femoral-en-maquina",      series:3, rMin:10, rMax:12, nota:"Baja el peso despacio"},
+      {ej:"curl-femoral-sentado",         series:3, rMin:10, rMax:12, nota:"Baja el peso despacio"},
       {ej:"extension-de-espalda-a-45",    series:2, rMin:12, rMax:15, nota:"Sube hasta la línea recta, no más"},
       {ej:"elevacion-de-talones-sentado", series:2, rMin:12, rMax:15, nota:"Rodilla doblada: trabaja el sóleo"},
       {ej:"plancha-lateral",              series:2, rMin:20, rMax:30, nota:"Por lado · cadera alta"},
@@ -949,7 +936,7 @@ const S_COMPLETO = {
       {ej:"sentadilla-smith-o-goblet",    series:3, rMin:8,  rMax:10, nota:""},
       {ej:"press-de-pecho",               series:3, rMin:8,  rMax:12, nota:""},
       {ej:"jalon-al-pecho",               series:3, rMin:8,  rMax:12, nota:""},
-      {ej:"curl-femoral-en-maquina",      series:2, rMin:10, rMax:12, nota:""},
+      {ej:"curl-femoral-sentado",         series:2, rMin:10, rMax:12, nota:""},
       {ej:"elevaciones-laterales",        series:2, rMin:12, rMax:15, nota:""},
       {ej:"elevacion-de-talones",         series:2, rMin:12, rMax:15, nota:""},
       {ej:"plancha-abdominal",            series:2, rMin:20, rMax:40, nota:""}]},
@@ -959,7 +946,7 @@ const S_COMPLETO = {
     items:[
       {ej:"remo-sentado-en-polea",        series:3, rMin:10, rMax:12, nota:""},
       {ej:"press-inclinado-con-mancuernas",series:3,rMin:8,  rMax:12, nota:""},
-      {ej:"puente-de-gluteos-con-peso",   series:3, rMin:10, rMax:12, nota:""},
+      {ej:"hip-thrust-en-maquina",        series:3, rMin:10, rMax:12, nota:""},
       {ej:"elevacion-de-talones",         series:3, rMin:12, rMax:15, nota:""},
       {ej:"face-pull",                    series:2, rMin:15, rMax:15, nota:""},
       {ej:"curl-de-biceps",               series:2, rMin:10, rMax:12, nota:""}]},
@@ -1005,15 +992,19 @@ const GIM = S_BASE, SEMANA = SEMANA_BASE;
 function enRutina(id){
   return Object.keys(GIM).some(k=>GIM[k].items.some(it=>it.ej===id));
 }
-function diaDe(id){
-  const k=Object.keys(GIM).filter(k=>GIM[k].items.some(it=>it.ej===id))[0];
-  return k ? GIM[k].titulo : null;
+/* Ejercicios ordenados por grupo muscular: los de la rutina y los que
+   tengan historial. El grupo no depende de la rutina, así que el orden
+   se mantiene aunque cambies de plan. Devuelve [[grupo, [ids]], …]. */
+function porGrupoMuscular(soloConHistorial){
+  const v={};
+  if(!soloConHistorial) Object.keys(GIM).forEach(k=>GIM[k].items.forEach(it=>{ v[it.ej]=1; }));
+  idsConHistorial().forEach(id=>{ v[id]=1; });
+  const grupos={};
+  Object.keys(v).forEach(id=>{ const g=GRUPOS[ejDe(id).grupo]?ejDe(id).grupo:"otros"; (grupos[g]=grupos[g]||[]).push(id); });
+  return Object.keys(GRUPOS).concat(["otros"]).filter(g=>grupos[g]).map(g=>[g,
+    grupos[g].sort((a,b)=>(enRutina(b)-enRutina(a)) || ejDe(a).nombre.localeCompare(ejDe(b).nombre,"es"))]);
 }
-function prescripcionDe(id){
-  let out=null;
-  Object.keys(GIM).forEach(k=>GIM[k].items.forEach(it=>{ if(it.ej===id) out=it; }));
-  return out;
-}
+function nombreGrupo(g){ return GRUPOS[g] || "Otros"; }
 /* Todos los ejercicios con algún registro, estén o no en la rutina de hoy. */
 function idsConHistorial(){
   const v={};
@@ -1039,6 +1030,41 @@ const TECNICA = {
   m:"Rodillas alineadas con el eje donde gira la palanca. La almohadilla queda justo encima de los talones, no sobre el tendón.",
   e:"Lleva los talones hacia los glúteos. Sube en un segundo y baja en tres: la parte lenta es donde está la mayor parte del estímulo.",
   x:"Levantar la cadera del banco para ayudarse. Si la cadera se despega, el peso es demasiado."},
+"curl-femoral-sentado":{
+  m:"Rodillas alineadas con el eje donde gira la palanca, almohadilla superior bien apretada sobre los muslos y la de abajo justo encima de los talones. Espalda contra el respaldo.",
+  e:"Lleva los talones hacia abajo y atrás, por debajo del asiento. Sube en un segundo y deja volver en tres.",
+  x:"Despegar los muslos del asiento o echar el tronco hacia delante para ayudarte.",
+  n:"Sentado, con la cadera doblada, el músculo trabaja más estirado; en estudios, así creció más que tumbado. Si no está libre, el curl femoral tumbado sirve igual de bien."},
+"hip-thrust-en-maquina":{
+  m:"Espalda alta contra el respaldo, cinturón o almohadilla sobre la cadera, pies a la anchura de la cadera y espinillas casi verticales arriba.",
+  e:"Empuja con los talones y sube la cadera hasta que el cuerpo quede recto de la rodilla al hombro. Aprieta un segundo arriba y baja controlando.",
+  x:"Arquear la espalda baja para subir más. La cadera llega hasta donde llega el glúteo; mete un poco la barbilla.",
+  n:"Es el puente de glúteos con peso sin tener que montar la barra. Anota el peso que marca la máquina."},
+"dominadas-asistidas":{
+  m:"Rodillas o pies en la plataforma de la máquina. Agarre un poco más ancho que los hombros, palmas hacia delante.",
+  e:"Sube llevando los codos hacia los costados hasta que la barbilla pase la barra. Baja en dos o tres segundos hasta estirar los brazos.",
+  x:"Quedarte a medio recorrido o subir con un tirón. Si no llegas arriba con control, pon más asistencia.",
+  n:"Anota los kilos de asistencia: ayudan en vez de cargar, así que aquí progresar es bajarlos. Cuando la bitácora te avise, baja un escalón de la pila."},
+"remo-con-mancuerna-a-un-brazo":{
+  m:"Una rodilla y la mano del mismo lado apoyadas en un banco, espalda recta y paralela al suelo. La mancuerna cuelga en la otra mano.",
+  e:"Lleva el codo hacia la cadera, rozando el costado, hasta que la mancuerna llegue a la altura de las costillas. Baja estirando el brazo del todo.",
+  x:"Girar el tronco para subir el peso. El torso se queda quieto; si gira, el peso es demasiado.",
+  n:"Anota el peso de la mancuerna y haz todas las repeticiones con un brazo antes de cambiar."},
+"extension-de-triceps-sobre-la-cabeza":{
+  m:"Sentado con respaldo, una mancuerna sujeta con las dos manos por un extremo, brazos estirados por encima de la cabeza.",
+  e:"Baja la mancuerna por detrás de la cabeza doblando solo los codos, hasta notar el estirón en el tríceps, y vuelve a estirar los brazos.",
+  x:"Abrir mucho los codos o arquear la espalda. Los codos apuntan al frente y la espalda queda pegada al respaldo.",
+  n:"Con el brazo arriba, la parte larga del tríceps trabaja más estirada; en estudios, así creció más que con la extensión hacia abajo. También se puede hacer en polea, de espaldas a ella. Anota el peso de la mancuerna."},
+"elevacion-de-rodillas-tumbado":{
+  m:"Boca arriba en el suelo, brazos a los costados con las palmas hacia abajo, rodillas dobladas y pies apenas despegados.",
+  e:"Lleva las rodillas hacia el pecho despegando un poco la cadera del suelo al final, y bájalas despacio sin que los pies toquen.",
+  x:"Dejar que la espalda baja se arquee al bajar las piernas. Si se despega del suelo, no bajes tanto.",
+  n:"Versión fácil de la elevación de rodillas colgado: mismo trabajo de abdomen y flexor de cadera, sin depender del agarre ni del hombro."},
+"extension-de-espalda-en-el-suelo":{
+  m:"Boca abajo en el suelo, brazos a los costados o con las manos junto a las sienes, frente mirando al suelo.",
+  e:"Despega el pecho del suelo unos centímetros apretando el glúteo, sostén un segundo arriba y baja despacio.",
+  x:"Subir lo más alto posible echando la cabeza hacia atrás. Bastan unos centímetros, con el cuello en línea con la espalda.",
+  n:"Versión fácil de la extensión de espalda a 45°: mismo movimiento con mucho menos recorrido y carga."},
 "zancadas-con-mancuernas":{
   m:"Una mancuerna en cada mano, brazos colgando relajados, torso erguido y mirada al frente.",
   e:"Da un paso largo hacia adelante y baja hasta que la rodilla de atrás casi toque el suelo. Empuja con el talón del pie de adelante para volver. Diez con una pierna, luego diez con la otra.",
@@ -1109,6 +1135,16 @@ const TECNICA = {
   e:"Sube los brazos hacia los lados hasta la altura del hombro, como si vertieras agua de una jarra. Baja en tres segundos.",
   x:"Usar más peso del que toca y lanzarlas con impulso. Este ejercicio funciona con poco peso: si necesitas balancearte, ya es demasiado.",
   n:"Anota el peso de una sola mancuerna."},
+"elevaciones-laterales-en-polea":{
+  m:"De pie junto a la polea baja, de lado. Sujeta el agarre con la mano más lejana, de modo que el cable cruce por delante del cuerpo. Codo apenas doblado.",
+  e:"Sube el brazo hacia el lado hasta la altura del hombro y baja en tres segundos, sin dejar que la pila toque abajo entre repeticiones. Termina un brazo y cambia al otro.",
+  x:"Inclinar el tronco hacia el lado contrario para ayudarte, o subir más allá del hombro.",
+  n:"Trabaja lo mismo que con mancuerna, con tensión más pareja en todo el recorrido. Va un brazo a la vez, así que tarda el doble. Anota el peso de la pila; si sube de 5 en 5 kg, quédate más tiempo en cada peso sumando repeticiones."},
+"aperturas-invertidas-en-polea":{
+  m:"Las dos poleas a la altura de los hombros. Cruza los cables: la mano derecha toma el de la izquierda y al revés. Brazos casi rectos delante del pecho.",
+  e:"Abre los brazos hacia atrás y hacia los lados hasta que queden en línea con el cuerpo. Vuelve despacio, sin dejar que el peso te jale.",
+  x:"Juntar los omóplatos y convertirlo en un remo, o doblar los codos. El movimiento sale del hombro, no de la espalda.",
+  n:"Trabaja la parte de atrás del hombro de forma muy directa. Sirve para cambiar por la elevación en Y o el face pull; el face pull cuida además los rotadores, así que conviene no quitarlo siempre. Anota el peso de un lado. Sin dos poleas: un brazo a la vez, o con banda elástica."},
 "face-pull":{
   m:"Polea a la altura de la cara, cuerda sujeta con las dos manos y las palmas enfrentadas.",
   e:"Tira hacia la frente separando las manos, terminando con los codos altos y los nudillos apuntando hacia atrás.",
@@ -1223,7 +1259,7 @@ const TECNICA = {
   m:"En el aparato inclinado, la almohadilla justo bajo la cadera para que puedas doblarte desde ahí.",
   e:"Baja el torso con la espalda recta y sube hasta que el cuerpo quede en línea recta, apretando el glúteo.",
   x:"Subir de más arqueando la espalda. La línea recta es el final del recorrido.",
-  n:"Trabaja la espalda baja junto con glúteo y parte de atrás del muslo. Sin peso al principio: anota 0."},
+  n:"Trabaja la espalda baja junto con glúteo e isquiotibiales. Sin peso al principio: anota 0."},
 "elevacion-en-y":{
   m:"Pecho apoyado en un banco inclinado, brazos colgando con una mancuerna muy ligera en cada mano, pulgares hacia arriba.",
   e:"Sube los brazos en diagonal formando una Y, hasta la línea del cuerpo, y baja despacio.",
@@ -1261,9 +1297,9 @@ const TECNICA = {
   n:"Con la rodilla doblada, el gemelo queda relajado y el trabajo pasa al sóleo, el músculo profundo de la pantorrilla, muy importante para sostener cada pisada al correr. Sin máquina: sentado con una mancuerna sobre las rodillas."},
 "elevacion-de-rodillas-colgado":{
   m:"Colgado de la barra con los hombros activos y las piernas rectas.",
-  e:"Sube las rodillas hacia el pecho sin balancearte y bájalas despacio.",
+  e:"Sube las rodillas hacia el pecho sin balancearte y bájalas despacio. Al terminar la última repetición no te sueltes: quédate colgado 10–20 s más, con los hombros activos.",
   x:"Usar el impulso del balanceo. Si te balanceas, para un segundo abajo antes de cada repetición.",
-  n:"Trabaja los flexores de cadera, los que suben la rodilla en cada zancada, y el abdomen. Si colgado cuesta demasiado, hazlo tumbado boca arriba."},
+  n:"Trabaja los flexores de cadera, los que suben la rodilla en cada zancada, y el abdomen; el tiempo colgado del final trabaja el agarre y descomprime el hombro. Anota solo las repeticiones. Si colgado cuesta demasiado, hazlo tumbado boca arriba."},
 "curl-martillo":{
   m:"De pie, palmas enfrentadas como si sostuvieras un martillo, codos al costado.",
   e:"Sube sin girar la muñeca en ningún momento. Baja en dos o tres segundos.",
@@ -1271,16 +1307,24 @@ const TECNICA = {
   n:"Anota el peso de una sola mancuerna."}
 };
 
-/* ============ Plan de carrera ============
-   [etiqueta, minutos trotando, minutos caminando en las pausas]
-   "5 × 4/2" = cinco vueltas de 4 min trotando + 2 min caminando.       */
-const CORRER = [
+/* ============ Plan de carrera antiguo ============
+   Ya no se usa para entrenar: solo sirve para traducir las carreras
+   anotadas con él a trote, caminata y repeticiones.                    */
+const CORRER_ANTIGUO = [
   ["4 × 4/2",16,8],["5 × 4/2",20,10],["5 × 4/2",20,10],["4 × 5/2",20,8],["4 × 6/2",24,8],
   ["4 × 6/2",24,8],["3 × 8/2",24,6],["3 × 9/2",27,6],["3 × 9/2",27,6],["3 × 10/2",30,6],
   ["2 × 13/3",26,6],["2 × 15/3",30,6],["2 × 15/2",30,4],["20 min + 2 caminando + 10 min",30,2],
   ["25 min continuos",25,0],["25 min continuos",25,0],["28 min continuos",28,0],
   ["30 min continuos",30,0],["30 min continuos",30,0],["30 min continuos + mide la distancia",30,0]
 ];
+
+/* "5 × 4/2" → 5 repeticiones de 4 min de trote y 2 de caminata. */
+function carreraDelPlanAntiguo(s){
+  const m=s[0].match(/^(\d+)\s*×\s*(\d+)\/(\d+)/);
+  if(m) return {trote:+m[2], camina:+m[3], reps:+m[1]};
+  if(/\+ 2 caminando \+/.test(s[0])) return {trote:15, camina:1, reps:2};   /* 20 + 10 con 2 de pausa: mismo total */
+  return {trote:s[1], camina:0, reps:1};                                     /* continuo */
+}
 
 const CAL_CORRER = [
   {t:"5 min caminando rápido",
@@ -1317,7 +1361,7 @@ const LB = 0.45359237;
 const AJ_DEF = { discos:[20,10,5,2.5,1.25], barra:20, mancuerna:2, maquina:5, vTrote:7.5, vCamina:5, tema:"cantera" };
 const DISCOS_POSIBLES = [25,20,15,10,5,2.5,1.25];
 
-let estado = { v:3, inicio:null, carrerasHechas:0, sesionesCorridas:[], registros:{},
+let estado = { v:3, inicio:null, registros:{},
                unidades:{}, descargas:[], ajustes:Object.assign({},AJ_DEF), notas:"" };
 let fechaActiva = new Date();
 let metrica = "peso";
@@ -1377,19 +1421,16 @@ function siguientePeso(kg,equipo){
 /* El rótulo del campo dice qué anotar, para no tener que recordarlo. */
 const ETQ_PESO = {
   barra:"Total con barra", discos:"Solo los discos",
-  maquina:"Peso", mancuerna:"Una mancuerna",
+  maquina:"Peso", mancuerna:"Una mancuerna", asistida:"Asistencia",
   corporal:"Peso extra", banda:"Banda"
 };
 /* Con peso corporal o banda no se progresa añadiendo kilos. */
 function sinCarga(equipo){ return equipo==="corporal" || equipo==="banda"; }
 
-function equipoDe(id){ return ejDe(id).equipo; }
 /* ============ Distancia de cada carrera ============
-   Trote y caminata van a velocidades distintas, así que se suman por
-   separado. Los dos números salen de Ajustes.                        */
-function kmTrote(s){ return s[1]*aj().vTrote/60; }
-function kmCamina(s){ return (s[2]||0)*aj().vCamina/60; }
-function kmTotal(s){ return kmTrote(s)+kmCamina(s); }
+   (Se calcula en kmCarrera.) Trote y caminata van a velocidades
+   distintas, así que se suman por separado. Cada carrera guarda sus
+   propias velocidades: cambiarlas un día no reescribe las anteriores. */
 
 function fk(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function hoyK(){ return fk(new Date()); }
@@ -1478,9 +1519,7 @@ function migrar(d){
   if(d.v===2||d.v===3){ estado=Object.assign(estado,d); }
   else{
     /* Versión 1: historial por ejercicio, sin repeticiones. Se conserva el peso. */
-    estado.carrerasHechas=d.carrerasHechas||0;
     estado.unidades=d.unidades||{};
-    estado.notas=d.notas||"";
     Object.keys(d.historial||{}).forEach(id=>{
       (d.historial[id]||[]).forEach(e=>{
         const kg = e.kg!==undefined ? e.kg : parseFloat(String(e.p).replace(",","."));
@@ -1490,7 +1529,16 @@ function migrar(d){
     });
   }
   if(!estado.registros) estado.registros={};
-  if(!estado.sesionesCorridas) estado.sesionesCorridas=[];
+  /* Carreras del plan fijo de 20 sesiones: se traducen a trote, caminata
+     y repeticiones, con su sensación. */
+  (estado.sesionesCorridas||[]).forEach(x=>{
+    if(!x || !x.f || !(x.n>=1 && x.n<=CORRER_ANTIGUO.length)) return;
+    const r=reg(x.f);
+    if(!r.carrera) r.carrera=Object.assign(carreraDelPlanAntiguo(CORRER_ANTIGUO[x.n-1]), {sens:x.s||"justa"});
+    r.hecho.correr=true;
+  });
+  Object.keys(estado.registros).forEach(f=>{ delete estado.registros[f].correrN; delete estado.registros[f].sensacion; });
+  delete estado.sesionesCorridas; delete estado.carrerasHechas; delete estado.notas;
   if(!estado.descargas) estado.descargas=[];
   estado.ajustes=Object.assign({},AJ_DEF,estado.ajustes||{});
   /* Las claves antiguas incluían el día de la rutina ("infA|Prensa de
@@ -1656,7 +1704,7 @@ function irAVista(v){
     b.setAttribute("aria-pressed", b.dataset.vista===v ? "true":"false");
   });
   document.getElementById("cabecera").hidden = (v!=="hoy");
-  if(window.scrollY) { try{ window.scrollTo(0,0); }catch(e){} }
+  const z=document.getElementById("desplaza"); if(z) z.scrollTop=0;
 }
 
 /* ============ Navegación de fecha ============ */
@@ -1678,18 +1726,18 @@ function pintarFranja(){
     b.setAttribute("aria-pressed", k===activaK()?"true":"false");
     let barras="";
     if(ses)      barras+='<span class="barra fuerza'+(r.hecho.gim?" ok":"")+'"></span>';
-    if(s.correr) barras+='<span class="barra carrera'+(r.hecho.correr?" ok":"")+'"></span>';
+    if(s.correr||r.carrera) barras+='<span class="barra carrera'+(r.hecho.correr?" ok":"")+'"></span>';
     if(!barras)  barras='<span class="barra descanso"></span>';
     b.innerHTML='<span class="inicial">'+s.inicial+'</span><span class="numero">'+d.getDate()+'</span><span class="barras">'+barras+'</span>';
-    b.setAttribute("aria-label", s.inicial+" "+d.getDate()+(ses?", "+SESIONES[ses].titulo:"")+(s.correr?", correr":"")+(!ses&&!s.correr?", descanso":""));
-    b.onclick=()=>{ fechaActiva=d; abierto.nota={}; abierto.sust={}; abierto.sesion=false; pintarTodo(); };
+    b.setAttribute("aria-label", s.inicial+" "+d.getDate()+(ses?", "+SESIONES[ses].titulo:"")+(s.correr||r.carrera?", correr":"")+(!ses&&!s.correr&&!r.carrera?", descanso":""));
+    b.onclick=()=>{ fechaActiva=d; abierto.nota={}; abierto.sust={}; abierto.sesion=false; abierto.carrera=false; pintarTodo(); };
     cont.appendChild(b);
   }
 }
 
 /* ============ Tarjeta del día ============ */
-function volumen(e,tipo){
-  if(!e || tipo!=="reps" || !(e.kg>0)) return 0;
+function volumen(e,tipo,equipo){
+  if(!e || tipo!=="reps" || !(e.kg>0) || equipo==="asistida") return 0;
   return (e.series||[]).reduce((a,r)=>a+(r>0?r*e.kg:0),0);
 }
 function textoSeries(e){
@@ -1784,7 +1832,7 @@ const UNID_SERIE = {reps:"repeticiones", seg:"segundos", metros:"metros"};
 
 /* Qué paneles están abiertos. Vive fuera del DOM para sobrevivir a cada
    redibujado de la tarjeta. */
-const abierto = {nota:{}, sust:{}, sesion:false};
+const abierto = {nota:{}, sust:{}, sesion:false, carrera:false};
 
 const DESCANSO = {principal:"2 min", complementario:"60–90 s", estabilidad:"60 s", movilidad:""};
 function etiquetas(ej,enGuia,bloque){
@@ -1855,6 +1903,11 @@ function tarjetaEjercicio(it){
       subir=cab+'Segunda sesión seguida. Aquí no toca subir kilos: aumenta la dificultad del propio movimiento — '+
         'más lento al bajar, más rango, apoyo más bajo, una pierna en vez de dos'+
         (equipo==="banda"?' o una banda más dura':'')+'.';
+    }else if(equipo==="asistida" && r.kg!==undefined){
+      /* En la asistida se progresa al revés: menos contrapeso. */
+      subir = r.kg>0
+        ? cab+'Segunda sesión seguida: baja la asistencia a <strong>'+num(Math.max(0, r.kg-pasoDe(equipo)))+' kg</strong> y vuelve a '+rMin+' repeticiones.'
+        : cab+'Segunda sesión seguida y ya sin asistencia: sigue sumando repeticiones.';
     }else if(conPeso && r.kg!==undefined){
       const sig=siguientePeso(r.kg,equipo);
       const d=desglose(sig,equipo);
@@ -1987,12 +2040,20 @@ function pintarDia(){
   const r=regLeer(k);
   const clave=sesionDelDia(k), plan=sesionPlan(k);
   let html=bandaDescarga();
+  if(esFuturo()) html+='<div class="banda futuro"><strong>Vista previa.</strong> Este día todavía no llega: podrás marcarlo como hecho cuando sea '+
+    fechaActiva.toLocaleDateString("es",{weekday:"long"})+'.</div>';
+
+  /* La carrera se puede anotar cualquier día: abierta en los días del plan,
+     o si ya está anotada; plegada tras un botón en los demás. */
+  const conCarrera = d.correr || !!r.carrera || abierto.carrera;
+  const carreraHtml = conCarrera ? tarjetaCarrera(k, clave) : botonCarrera();
 
   if(!clave && !d.correr){
     cont.innerHTML=html+'<div class="tarjeta"><div class="vacio"><p class="grande">Día de descanso</p>'+
       '<p>Es cuando el cuerpo repara y se hace más fuerte. Una caminata tranquila vale.</p></div>'+
       '<div class="ej-acciones" style="justify-content:center"><button class="mini" id="btn-abrir-sesion">Entrenar hoy de todas formas</button></div>'+
-      (abierto.sesion?selectorSesion(k):'')+'</div>';
+      (abierto.sesion?selectorSesion(k):'')+'</div>'+
+      (esFuturo()&&!conCarrera?'':carreraHtml);
     conectarDia();
     return;
   }
@@ -2023,52 +2084,10 @@ function pintarDia(){
     html+='</section>';
   }
 
-  if(d.correr){
-    const yaHecha = r.hecho.correr;
-    const n = yaHecha && r.correrN ? r.correrN-1 : Math.min(estado.carrerasHechas, CORRER.length-1);
-    const terminado = !yaHecha && estado.carrerasHechas>=CORRER.length;
-    const s=CORRER[n];
-    html+='<section class="tarjeta correr"><div class="tarjeta-cab"><span class="tipo correr">Carrera</span>'+
-      '<span class="contador">'+(terminado?"Plan completo":"Sesión "+(n+1)+" de "+CORRER.length)+'</span></div>';
-    if(terminado){
-      html+='<h2>Plan terminado</h2><p class="detalle-correr">Ya corres 30 minutos seguidos. Ahora sí tiene sentido pensar en velocidad: primero estira una salida semanal a 40-45 minutos, y solo después suma un día de ritmos rápidos.</p>';
-    }else{
-      const a=aj();
-      html+='<h2>'+(s[0].indexOf("×")>=0?"Intervalos":"Continuo")+'</h2>'+
-        '<p class="bloque-correr">'+s[0]+'</p>'+
-        '<p class="detalle-correr">'+s[1]+' min trotando'+(s[2]?' + '+s[2]+' min caminando en las pausas':'')+'.</p>'+
-        '<p class="detalle-correr"><strong style="color:var(--texto)">'+num(kmTotal(s))+' km</strong> en total: '+
-          num(kmTrote(s))+' km trotando a '+num(a.vTrote)+' km/h'+
-          (s[2]?' y '+num(kmCamina(s))+' km caminando a '+num(a.vCamina)+' km/h':'')+
-          '. Si esas velocidades no son las tuyas, cámbialas en Ajustes.</p>';
-
-      if(clave) html+='<p class="detalle-correr"><strong style="color:var(--texto)">Después de las pesas</strong>, a ritmo de conversación. Si puedes, sepáralas 3 horas o más. Si marcas «Dura» dos veces seguidas en día de pierna, pasa esta carrera al jueves.</p>';
-      html+='<details class="calentar"><summary>Calentamiento · unos 8 min</summary><ol>'+
-        listaCalentar(CAL_CORRER)+'</ol>'+
-        '<p class="pie">Al terminar la sesión: 5 min caminando hasta que la respiración vuelva a la normalidad, y solo entonces los estiramientos sostenidos de gemelo, cuádriceps, parte de atrás del muslo y flexor de cadera, 30 s cada uno y sin rebotar.</p></details>';
-
-      if(!esFuturo()){
-        if(yaHecha){
-          html+='<div class="acciones"><button class="accion" id="btn-correr-des" data-hecho="si">Deshacer registro</button></div>';
-        }else{
-          html+='<p class="nota" style="margin-top:16px"><strong style="color:var(--texto)">¿No es la sesión que te toca?</strong> Elígela a mano. Sirve para repetir un intervalo que quieres afianzar o para retomar después de una pausa.</p>'+
-            '<select id="sel-carrera" aria-label="Elegir sesión de carrera">'+
-            CORRER.map((c,i)=>'<option value="'+i+'"'+(i===n?" selected":"")+'>Sesión '+(i+1)+' · '+c[0]+'</option>').join("")+
-            '</select>'+
-            '<p class="nota" style="margin-top:16px"><strong style="color:var(--texto)">¿Cómo se sintió?</strong> De esto depende si avanzas a la sesión siguiente.</p>'+
-            '<div class="acciones">'+
-            '<button class="accion" data-sensacion="facil">Cómoda</button>'+
-            '<button class="accion" data-sensacion="justa">Justa</button>'+
-            '<button class="accion" data-sensacion="dura">Dura</button></div>';
-        }
-      }
-    }
-    html+='</section>';
-  }
+  if(!(esFuturo()&&!conCarrera)) html+=carreraHtml;
 
   html+=tarjetaTiempos(clave);
 
-  if(esFuturo()) html+='<p class="nota">Estás viendo un día que todavía no llegó. Puedes consultar la sesión, pero no registrarla.</p>';
 
   cont.innerHTML=html;
   conectarDia();
@@ -2193,72 +2212,212 @@ function conectarDia(){
     aviso(ss.value ? "Hoy: "+SESIONES[ss.value].titulo : "Vuelves a la sesión del plan");
   };
 
-  const sc=document.getElementById("sel-carrera");
-  if(sc) sc.onchange=()=>{
-    estado.carrerasHechas=Math.max(0,Math.min(CORRER.length-1, +sc.value));
-    guardar(true); pintarTodo();
-    aviso("Sesión "+(estado.carrerasHechas+1)+" seleccionada");
-  };
+  conectarCarrera(k);
+}
 
+/* ============ Gráficas ============ */
+/* ============ Carrera: intervalos a tu medida ============
+   Cada carrera guarda lo que de verdad hiciste: minutos de trote, minutos
+   de caminata y cuántas repeticiones de ese par. Una carrera continua es
+   caminata 0 y una repetición. */
+const CARRERA_INICIAL = {trote:1, camina:3, reps:6};   /* 24 min: punto de partida prudente */
+const SENS = {facil:"Cómoda", justa:"Justa", dura:"Dura"};
+
+function minTrote(c){ return c.trote*c.reps; }
+function minTotal(c){ return (c.trote+c.camina)*c.reps; }
+function velDe(c){ const a=aj(); return {vt:c.vt>0?c.vt:a.vTrote, vc:c.vc>0?c.vc:a.vCamina}; }
+function kmCarrera(c){ const v=velDe(c); return c.reps*(c.trote*v.vt + c.camina*v.vc)/60; }
+function textoCarrera(c){
+  if(!c.camina) return num(c.trote*c.reps)+" min continuos";
+  return num(c.trote)+" min trote / "+num(c.camina)+" min caminata × "+c.reps;
+}
+function carrerasAnotadas(){
+  return Object.keys(estado.registros).sort()
+    .filter(f=>estado.registros[f].carrera)
+    .map(f=>Object.assign({f:f}, estado.registros[f].carrera));
+}
+function ultimaCarrera(antesDe){
+  const cs=carrerasAnotadas().filter(c=>c.f<antesDe);
+  return cs.length ? cs[cs.length-1] : null;
+}
+
+/* ---------- La siguiente carrera ----------
+   Solo avanza si la anterior fue cómoda, y con un único cambio pequeño.
+   Nunca baja el trote total y respeta la estructura que estés usando.
+   En orden de preferencia:
+   1. Una repetición más, mientras la sesión no pase de 32 min.
+   2. Si no cabe, un minuto menos de caminata (hasta 1 min).
+   3. Con 1 min de caminata, intervalos de trote un minuto más largos,
+      con las repeticiones justas para no bajar el trote total.
+   4. Con 25 min o más de trote y pausas de 1 min, toca continuo.
+   5. En continuo, dos minutos más cada vez.
+   Si fue justa o dura, se repite igual. */
+const TOPE_SESION = 32, TOPE_CAMBIO = 35;
+function avanzar(c){
+  const n=Object.assign({}, c);
+  if(!n.camina){ n.trote=n.trote+2; return {c:n, por:"Dos minutos más de trote continuo."}; }
+  if(minTrote(n)>=25 && n.camina<=1){
+    return {c:{trote:minTrote(n), camina:0, reps:1}, por:"Ya trotas 25 min o más con pausas cortas: toca probar en continuo."};
+  }
+  if((n.reps+1)*(n.trote+n.camina) <= TOPE_SESION){ n.reps++; return {c:n, por:"Una repetición más."}; }
+  if(n.camina>1){ n.camina=n.camina-1; return {c:n, por:"Un minuto menos de caminata."}; }
+  const antes=minTrote(n);
+  n.trote=n.trote+1;
+  n.reps=Math.ceil(antes/n.trote);
+  if((n.trote+n.camina)*n.reps > TOPE_CAMBIO) n.reps=Math.max(1, Math.floor(TOPE_CAMBIO/(n.trote+n.camina)));
+  return {c:n, por:"Intervalos de trote un minuto más largos."};
+}
+function sugerenciaCarrera(antesDe){
+  /* Las velocidades se toman de la última carrera. */
+  const u=ultimaCarrera(antesDe);
+  if(!u) return {c:Object.assign({},CARRERA_INICIAL,velDe({})), por:""};
+  const base={trote:u.trote, camina:u.camina, reps:u.reps};
+  const res = u.sens==="facil" ? avanzar(base)
+    : {c:base, por:"La última se sintió "+(u.sens==="dura"?"dura":"justa")+": se repite igual."};
+  Object.assign(res.c, velDe(u));
+  return res;
+}
+
+/* Lo que escribes antes de guardar vive aquí, para que no se borre si la
+   pantalla se redibuja mientras rellenas. */
+const borradorCarrera = {};
+
+function tarjetaCarrera(k, clave){
+  const r=regLeer(k), hecha=r.carrera;
+  let html='<section class="tarjeta correr"><div class="tarjeta-cab"><span class="tipo correr">Carrera</span>'+
+    (hecha?'<span class="contador">'+SENS[hecha.sens]+'</span>':'')+'</div>';
+
+  if(hecha){
+    html+='<h2>'+textoCarrera(hecha)+'</h2>'+
+      '<p class="detalle-correr"><strong style="color:var(--texto)">'+num(kmCarrera(hecha))+' km</strong> · '+
+        num(minTotal(hecha))+' min en total, '+num(minTrote(hecha))+' trotando.</p>';
+    if(!esFuturo()) html+='<div class="acciones"><button class="accion" id="btn-correr-des" data-hecho="si">Corregir</button></div>';
+    return html+'</section>';
+  }
+
+  const sug=sugerenciaCarrera(k);
+  const c=borradorCarrera[k] || sug.c;
+  const a=aj();
+  html+='<h2>'+(c.camina?"Intervalos":"Continuo")+'</h2>'+
+    '<p class="detalle-correr">Sugerencia: '+textoCarrera(sug.c)+'.'+(sug.por?' '+sug.por:'')+'</p>'+
+    '<div class="fila-campos campos-carrera">'+
+      '<div class="grupo"><span class="etq">Trote · min</span><input class="campo" inputmode="decimal" id="c-trote" value="'+num(c.trote)+'" aria-label="Minutos de trote por repetición"></div>'+
+      '<div class="grupo"><span class="etq">Camina · min</span><input class="campo" inputmode="decimal" id="c-camina" value="'+num(c.camina)+'" aria-label="Minutos de caminata por repetición"></div>'+
+      '<div class="grupo"><span class="etq">Veces</span><input class="campo" inputmode="numeric" id="c-reps" value="'+c.reps+'" aria-label="Repeticiones"></div>'+
+      '<div class="grupo"><span class="etq">Trote · km/h</span><input class="campo" inputmode="decimal" id="c-vt" value="'+num(velDe(c).vt)+'" aria-label="Velocidad al trotar en km/h"></div>'+
+      '<div class="grupo"><span class="etq">Camina · km/h</span><input class="campo" inputmode="decimal" id="c-vc" value="'+num(velDe(c).vc)+'" aria-label="Velocidad al caminar en km/h"></div>'+
+    '</div>'+
+    '<p class="detalle-correr" id="c-resumen">'+resumenCarrera(c)+'</p>';
+  if(clave) html+='<p class="detalle-correr"><strong style="color:var(--texto)">Después de las pesas</strong>, a ritmo de conversación.</p>';
+  html+='<details class="calentar"><summary>Calentamiento · unos 8 min</summary><ol>'+
+    listaCalentar(CAL_CORRER)+'</ol>'+
+    '<p class="pie">Al terminar: 5 min caminando hasta que la respiración vuelva a la normalidad, y después los estiramientos de gemelo, cuádriceps, isquiotibiales y flexor de cadera.</p></details>';
+  if(!esFuturo()){
+    html+='<p class="nota" style="margin-top:14px"><strong style="color:var(--texto)">¿Cómo se sintió?</strong></p>'+
+      '<div class="acciones">'+
+      '<button class="accion" data-sensacion="facil">Cómoda</button>'+
+      '<button class="accion" data-sensacion="justa">Justa</button>'+
+      '<button class="accion" data-sensacion="dura">Dura</button></div>';
+    if(!SEMANA[fechaActiva.getDay()].correr)
+      html+='<div class="ej-acciones" style="justify-content:center"><button class="mini" id="btn-cerrar-carrera">No corrí</button></div>';
+  }
+  return html+'</section>';
+}
+function botonCarrera(){
+  return '<section class="tarjeta correr plegada"><div class="tarjeta-cab"><span class="tipo correr">Carrera</span>'+
+    '<span class="contador">fuera del plan</span></div>'+
+    '<div class="acciones"><button class="accion" id="btn-abrir-carrera">Hoy corrí · anotarla</button></div></section>';
+}
+function resumenCarrera(c){
+  if(!(c.trote>0) || !(c.reps>0)) return "Escribe al menos los minutos de trote y las repeticiones.";
+  return num(minTotal(c))+' min en total · '+num(minTrote(c))+' trotando · unos '+num(kmCarrera(c))+' km';
+}
+function leerCarrera(){
+  const n=id=>{ const v=parseFloat(String(document.getElementById(id).value).trim().replace(",",".")); return isNaN(v)?0:v; };
+  const v=velDe({vt:n("c-vt"), vc:n("c-vc")});
+  return {trote:Math.max(0,n("c-trote")), camina:Math.max(0,n("c-camina")), reps:Math.max(0,Math.round(n("c-reps"))), vt:v.vt, vc:v.vc};
+}
+function conectarCarrera(k){
+  const ba=document.getElementById("btn-abrir-carrera");
+  if(ba) ba.onclick=()=>{ abierto.carrera=true; pintarDia(); };
+  const bc=document.getElementById("btn-cerrar-carrera");
+  if(bc) bc.onclick=()=>{ abierto.carrera=false; delete borradorCarrera[k]; pintarDia(); };
+  ["c-trote","c-camina","c-reps","c-vt","c-vc"].forEach(id=>{
+    const i=document.getElementById(id);
+    if(!i) return;
+    i.addEventListener("input",()=>{
+      borradorCarrera[k]=leerCarrera();
+      document.getElementById("c-resumen").textContent=resumenCarrera(borradorCarrera[k]);
+    });
+  });
   document.querySelectorAll("[data-sensacion]").forEach(b=>{
     b.onclick=()=>{
-      const s=b.dataset.sensacion, r=reg(k);
-      const sel=document.getElementById("sel-carrera");
-      const n = sel ? +sel.value : Math.min(estado.carrerasHechas, CORRER.length-1);
-      r.hecho.correr=true; r.correrN=n+1; r.sensacion=s;
-      estado.sesionesCorridas.push({f:k,n:n+1,s:s});
-      estado.carrerasHechas = s==="dura" ? n : Math.min(CORRER.length, n+1);
+      const c=leerCarrera();
+      if(!(c.trote>0) || !(c.reps>0)){ aviso("Faltan los minutos de trote o las repeticiones"); return; }
+      const r=reg(k);
+      r.carrera={trote:c.trote, camina:c.camina, reps:c.reps, vt:c.vt, vc:c.vc, sens:b.dataset.sensacion};
+      r.hecho.correr=true;
+      delete borradorCarrera[k];
       guardar(true); pintarTodo();
-      aviso(s==="dura" ? "Repites esta misma sesión la próxima vez" : "Avanzas a la sesión "+(estado.carrerasHechas+1));
+      aviso(b.dataset.sensacion==="facil" ? "Guardada. La próxima avanza un paso" : "Guardada. La próxima se repite igual");
     };
   });
   const bd=document.getElementById("btn-correr-des");
   if(bd) bd.onclick=()=>{
     const r=reg(k);
-    if(r.sensacion && r.sensacion!=="dura") estado.carrerasHechas=Math.max(0,estado.carrerasHechas-1);
-    estado.sesionesCorridas=estado.sesionesCorridas.filter(x=>x.f!==k);
-    delete r.hecho.correr; delete r.correrN; delete r.sensacion;
+    /* Corregir vuelve a abrir los campos con lo que habías anotado. */
+    if(r.carrera) borradorCarrera[k]=Object.assign({trote:r.carrera.trote, camina:r.carrera.camina, reps:r.carrera.reps}, velDe(r.carrera));
+    delete r.carrera; delete r.hecho.correr;
+    abierto.carrera=true;
     guardar(true); pintarTodo();
   };
 }
 
-/* ============ Gráficas ============ */
-/* Las barras son las sesiones que REALMENTE hiciste, en orden de fecha.
-   Si repetiste una, aparece dos veces. Detrás, en gris, lo que falta del plan. */
-function carrerasHechas(){
-  const hs=(estado.sesionesCorridas||[]).filter(x=>x&&x.n>=1&&x.n<=CORRER.length)
-             .slice().sort((a,b)=> a.f<b.f?-1:(a.f>b.f?1:0));
-  if(hs.length) return hs;
-  /* Datos viejos que no guardaban el detalle: se reconstruye desde el plan */
-  const out=[];
-  for(let i=0;i<estado.carrerasHechas;i++) out.push({n:i+1,f:null});
-  return out;
-}
+/* ---------- Gráfica de carrera ----------
+   Una barra por carrera real, en orden de fecha. Se puede ver en km o en
+   minutos de trote, que es lo que mide de verdad el progreso en un plan
+   de trote y caminata. Las que se sintieron duras van en otro color. */
+let metricaCarrera="km";
 function graficaCarrera(){
-  const hechas=carrerasHechas();
-  const barras=hechas.map(x=>({km:kmTotal(CORRER[x.n-1]),hecho:true,n:x.n,f:x.f}));
-  for(let i=estado.carrerasHechas;i<CORRER.length;i++)
-    barras.push({km:kmTotal(CORRER[i]),hecho:false,n:i+1,f:null});
-  if(!barras.length) return "";
-
-  const An=340,Al=140,mb=22,mt=8,ml=30;
-  const max=Math.max.apply(null,barras.map(b=>b.km))||1;
-  const an=(An-ml-6)/barras.length;
+  const cs=carrerasAnotadas();
+  if(!cs.length) return "";
+  const val=c=> metricaCarrera==="km" ? kmCarrera(c) : minTrote(c);
+  const vs=cs.map(val);
+  const esc=escalaEje(0, Math.max.apply(null,vs), metricaCarrera==="km"?0:5);
+  const etiquetas=esc.marcas.map(num);
+  const ml=10+Math.max.apply(null,etiquetas.map(t=>t.length))*6.5;
+  const An=340, Al=150, mb=22, mt=10;
+  const y=v=> Al-mb-((v-esc.lo)/(esc.hi-esc.lo))*(Al-mt-mb);
+  const an=Math.min(28,(An-ml-6)/cs.length);
   let g="";
-  barras.forEach((b,i)=>{
-    const alto=(b.km/max)*(Al-mt-mb);
-    const rep = b.hecho && hechas.filter(x=>x.n===b.n).length>1;
-    g+='<rect x="'+(ml+i*an+1).toFixed(1)+'" y="'+(Al-mb-alto).toFixed(1)+'" width="'+Math.max(1,an-2).toFixed(1)+
-       '" height="'+alto.toFixed(1)+'" rx="1.5" fill="'+(b.hecho?"var(--carrera)":"var(--linea)")+'"'+
-       (b.hecho?"":' opacity="0.6"')+'><title>Sesión '+b.n+(rep?" (repetida)":"")+': '+num(b.km)+' km'+
-       (b.f?' · '+fechaCorta(b.f):' · pendiente')+'</title></rect>';
-    if(i===0||(i+1)%5===0)
-      g+='<text x="'+(ml+i*an+an/2).toFixed(1)+'" y="'+(Al-6)+'" class="eje" text-anchor="middle">'+b.n+'</text>';
+  esc.marcas.forEach((v,j)=>{
+    const yy=y(v).toFixed(1);
+    g+='<line x1="'+ml+'" y1="'+yy+'" x2="'+An+'" y2="'+yy+'" stroke="var(--linea)"'+(j===0?'':' opacity="0.4"')+'/>'+
+       '<text x="'+(ml-5)+'" y="'+(+yy+3.5).toFixed(1)+'" class="eje" text-anchor="end">'+etiquetas[j]+'</text>';
   });
-  return '<svg viewBox="0 0 '+An+' '+Al+'" class="grafica" role="img" aria-label="Kilómetros por sesión de carrera">'+
-    '<text x="0" y="'+(mt+9)+'" class="eje">'+num(max)+'</text><text x="0" y="'+(Al-mb)+'" class="eje">0</text>'+
-    '<line x1="'+ml+'" y1="'+(Al-mb)+'" x2="'+An+'" y2="'+(Al-mb)+'" stroke="var(--linea)"/>'+g+'</svg>';
+  cs.forEach((c,i)=>{
+    const v=val(c), x=ml+3+i*an, alto=Math.max(1, y(esc.lo)-y(v));
+    g+='<rect x="'+x.toFixed(1)+'" y="'+y(v).toFixed(1)+'" width="'+Math.max(2,an-3).toFixed(1)+'" height="'+alto.toFixed(1)+
+       '" rx="2" fill="'+(c.sens==="dura"?"var(--alerta)":"var(--carrera)")+'"><title>'+fechaCorta(c.f)+' · '+textoCarrera(c)+
+       ' · '+num(v)+(metricaCarrera==="km"?" km":" min trotando")+' · '+SENS[c.sens]+'</title></rect>';
+  });
+  g+='<text x="'+(ml+3)+'" y="'+(Al-6)+'" class="eje">'+fechaCorta(cs[0].f)+'</text>';
+  if(cs.length>1) g+='<text x="'+An+'" y="'+(Al-6)+'" class="eje" text-anchor="end">'+fechaCorta(cs[cs.length-1].f)+'</text>';
+  return '<svg viewBox="0 0 '+An+' '+Al+'" class="grafica" role="img" aria-label="Carreras">'+g+'</svg>';
 }
+function textoGraficaCarrera(){
+  const cs=carrerasAnotadas();
+  if(!cs.length) return "Todavía no hay ninguna carrera anotada.";
+  const km=cs.reduce((a,c)=>a+kmCarrera(c),0), duras=cs.filter(c=>c.sens==="dura").length;
+  let t=cs.length+(cs.length===1?" carrera":" carreras")+" · "+num(km)+" km en total.";
+  if(cs.length>1){
+    const d=minTrote(cs[cs.length-1])-minTrote(cs[0]);
+    t+=" De "+num(minTrote(cs[0]))+" a "+num(minTrote(cs[cs.length-1]))+" min trotando por sesión"+(d>0?" (+"+num(d)+")":"")+".";
+  }
+  if(duras) t+=" En rojo, "+(duras===1?"la que se sintió dura":"las "+duras+" que se sintieron duras")+".";
+  return t;
+}
+
 function serieEjercicio(id){
   const tipo=ejDe(id).tipo;
   return Object.keys(estado.registros).sort().map(f=>{
@@ -2268,7 +2427,7 @@ function serieEjercicio(id){
       /* Se incluye el 0: es un registro, no una ausencia. */
       return e.kg!==undefined ? {f:f, v:e.kg} : null;
     }
-    const val=volumen(e,tipo);
+    const val=volumen(e,tipo,ejDe(id).equipo);
     return val>0 ? {f:f,v:val} : null;
   }).filter(Boolean);
 }
@@ -2343,40 +2502,25 @@ function graficaFuerza(id){
 
 function pintarGraficas(){
   document.getElementById("g-carrera").innerHTML=graficaCarrera();
-  const hechas=carrerasHechas();
-  const corridos=hechas.reduce((a,x)=>a+kmTotal(CORRER[x.n-1]),0);
-  let faltan=0;
-  for(let i=estado.carrerasHechas;i<CORRER.length;i++) faltan+=kmTotal(CORRER[i]);
-  const repetidas=hechas.length-new Set(hechas.map(x=>x.n)).size;
-  document.getElementById("g-carrera-txt").textContent=
-    hechas.length
-      ? num(corridos)+" km corridos en "+hechas.length+(hechas.length===1?" sesión":" sesiones")+
-        (repetidas?" ("+repetidas+(repetidas===1?" repetida":" repetidas")+")":"")+
-        ", trote y caminata incluidos. Faltan "+num(faltan)+" km para terminar el plan."
-      : "Todavía no hay ninguna carrera registrada. Las barras grises son el plan completo: "+num(faltan)+" km.";
+  document.getElementById("g-carrera-txt").textContent=textoGraficaCarrera();
+  document.querySelectorAll("[data-metrica-carrera]").forEach(b=>{
+    b.setAttribute("aria-pressed", b.dataset.metricaCarrera===metricaCarrera?"true":"false");
+    b.onclick=()=>{ metricaCarrera=b.dataset.metricaCarrera; pintarGraficas(); };
+  });
 
-  /* El selector ofrece la rutina de hoy y, aparte, cualquier ejercicio
-     con historial que ya no esté en ella. Nada queda inaccesible. */
+  /* El selector agrupa por músculo: la rutina y cualquier ejercicio con
+     historial, esté o no en ella. Nada queda inaccesible. */
   const sel=document.getElementById("sel-ejercicio");
   const previo=sel.value;
   sel.innerHTML="";
-  Object.keys(GIM).forEach(k=>{
-    const g=document.createElement("optgroup"); g.label=GIM[k].titulo;
-    GIM[k].items.forEach(it=>{
+  porGrupoMuscular(false).forEach(([gr,ids])=>{
+    const g=document.createElement("optgroup"); g.label=nombreGrupo(gr);
+    ids.forEach(id=>{
       const o=document.createElement("option");
-      o.value=it.ej; o.textContent=ejDe(it.ej).nombre; g.appendChild(o);
+      o.value=id; o.textContent=ejDe(id).nombre+(enRutina(id)?"":" · fuera de la rutina"); g.appendChild(o);
     });
     sel.appendChild(g);
   });
-  const fuera=idsConHistorial().filter(id=>!enRutina(id));
-  if(fuera.length){
-    const g=document.createElement("optgroup"); g.label="Fuera de tu rutina actual";
-    fuera.forEach(id=>{
-      const o=document.createElement("option");
-      o.value=id; o.textContent=ejDe(id).nombre; g.appendChild(o);
-    });
-    sel.appendChild(g);
-  }
   if(previo && Array.prototype.some.call(sel.options,o=>o.value===previo)) sel.value=previo;
   sel.onchange=pintarGraficas;
 
@@ -2395,14 +2539,16 @@ function pintarGraficas(){
         " el "+fechaCorta(h[0].f)+". Con el segundo aparece la línea.";
     }else{
       const d=h[h.length-1].v-h[0].v;
-      tf.textContent=(metrica==="peso"
+      if(metrica==="peso" && ej.equipo==="asistida")
+        tf.textContent="Asistencia: de "+num(h[0].v)+" a "+num(h[h.length-1].v)+" kg desde el "+fechaCorta(h[0].f)+". Aquí bajar es progresar.";
+      else tf.textContent=(metrica==="peso"
         ? (d>0?"+":"")+num(d)+" kg desde el "+fechaCorta(h[0].f)
         : (d>0?"+":"")+num(d)+" kg de trabajo total por sesión desde el "+fechaCorta(h[0].f))+", en "+h.length+" registros.";
     }
   }else{
     cf.innerHTML="";
-    tf.textContent = ej.tipo!=="reps" && metrica==="volumen"
-      ? "Este ejercicio no se mide en kilos, así que el volumen no aplica."
+    tf.textContent = (ej.tipo!=="reps" || ej.equipo==="asistida") && metrica==="volumen"
+      ? (ej.equipo==="asistida" ? "Con asistencia, los kilos ayudan en vez de cargar: el volumen no aplica." : "Este ejercicio no se mide en kilos, así que el volumen no aplica.")
       : "Todavía no hay ningún peso registrado en este ejercicio.";
   }
 }
@@ -2417,27 +2563,25 @@ function filaHistorial(id){
   let delta="";
   if(h.length>1 && h[0].e.kg>0 && h[h.length-1].e.kg>0){
     const d=Math.round((h[h.length-1].e.kg-h[0].e.kg)*10)/10;
-    delta='<span class="delta '+(d>0?"sube":(d<0?"baja":""))+'">'+(d>0?"+":"")+num(d)+' kg</span>';
+    /* En la asistida, bajar kilos es lo bueno. */
+    const mejora = ejDe(id).equipo==="asistida" ? d<0 : d>0;
+    delta='<span class="delta '+(d===0?"":(mejora?"sube":"baja"))+'">'+(d>0?"+":"")+num(d)+' kg'+(ejDe(id).equipo==="asistida"?' de asistencia':'')+'</span>';
   }
   const pts=h.slice(-8).map(x=>'<span class="punto-hist"><b>'+(x.e.kg>0?num(x.e.kg):"—")+'</b>'+
     '<span class="reps">'+(textoSeries(x.e)||"—")+'</span>'+
     '<span class="fecha">'+fechaCorta(x.f)+'</span></span>').join("");
-  return '<div class="hist-fila"><div class="hist-cab"><span>'+ejDe(id).nombre+'</span>'+delta+
+  return '<div class="hist-fila"><div class="hist-cab"><span>'+ejDe(id).nombre+
+    (enRutina(id)?'':' <span class="etiqueta" style="white-space:nowrap;display:inline-block">fuera de la rutina</span>')+'</span>'+delta+
     '</div><div class="hist-puntos">'+pts+'</div></div>';
 }
 function pintarHistorial(){
+  /* Por grupo muscular, no por sesión: así no cambia de sitio si cambias
+     de rutina, y cada ejercicio aparece una sola vez. */
   const c=document.getElementById("historial"); let html="", hubo=false;
-  Object.keys(GIM).forEach(k=>{
-    const filas=GIM[k].items.map(it=>filaHistorial(it.ej)).join("");
-    if(filas){ hubo=true; html+='<div class="lista-ref"><h3>'+GIM[k].titulo+'</h3>'+filas+'</div>'; }
+  porGrupoMuscular(true).forEach(([gr,ids])=>{
+    const filas=ids.map(filaHistorial).join("");
+    if(filas){ hubo=true; html+='<div class="lista-ref"><h3>'+nombreGrupo(gr)+'</h3>'+filas+'</div>'; }
   });
-  const fuera=idsConHistorial().filter(id=>!enRutina(id)).map(filaHistorial).join("");
-  if(fuera){
-    hubo=true;
-    html+='<div class="lista-ref"><h3>Fuera de tu rutina actual</h3>'+
-      '<p class="nota" style="margin-top:0">Ejercicios de otras fases, sustitutos de un día o que ya no haces. Su historial se conserva entero.</p>'+
-      fuera+'</div>';
-  }
   c.innerHTML = hubo ? html : '<p class="nota">Todavía no hay nada registrado. En cuanto anotes el primer peso verás aquí la progresión de cada ejercicio.</p>';
 }
 /* La técnica, por grupo muscular: cubre todo el banco y sirve también
@@ -2513,7 +2657,7 @@ function pintarAjustes(){
     };
   });
   const campos=[["aj-barra","barra"],["aj-mancuerna","mancuerna"],["aj-maquina","maquina"],
-                ["aj-vtrote","vTrote"],["aj-vcamina","vCamina"]];
+];
   campos.forEach(([el,clave])=>{
     const i=document.getElementById(el);
     if(!i) return;
@@ -2570,9 +2714,9 @@ function pintarTodo(){ pintarNav(); pintarFranja(); pintarDescarga(); pintarDia(
   irAVista("hoy");
   if(!hayAlmacen){ aviso("No se puede guardar aquí — mirá Respaldo y diagnóstico",true); document.getElementById("det-respaldo").open=true; }
 
-  document.getElementById("btn-prev").onclick=()=>{ fechaActiva.setDate(fechaActiva.getDate()-7); pintarTodo(); };
-  document.getElementById("btn-next").onclick=()=>{ fechaActiva.setDate(fechaActiva.getDate()+7); pintarTodo(); };
-  document.getElementById("btn-hoy").onclick=()=>{ fechaActiva=new Date(); pintarTodo(); };
+  document.getElementById("btn-prev").onclick=()=>{ fechaActiva.setDate(fechaActiva.getDate()-7); abierto.nota={}; abierto.sust={}; abierto.sesion=false; abierto.carrera=false; pintarTodo(); };
+  document.getElementById("btn-next").onclick=()=>{ fechaActiva.setDate(fechaActiva.getDate()+7); abierto.nota={}; abierto.sust={}; abierto.sesion=false; abierto.carrera=false; pintarTodo(); };
+  document.getElementById("btn-hoy").onclick=()=>{ fechaActiva=new Date(); abierto.nota={}; abierto.sust={}; abierto.sesion=false; abierto.carrera=false; pintarTodo(); };
 
   document.getElementById("btn-descarga").onclick=()=>{
     const k=semanaK(fechaActiva);
@@ -2606,7 +2750,7 @@ function pintarTodo(){ pintarNav(); pintarFranja(); pintarDescarga(); pintarDia(
       if(!n||typeof n!=="object") throw new Error("formato");
       /* Un respaldo puede venir de cualquier versión anterior: se migra en
          el momento, no al volver a abrir la app. */
-      estado={v:3,inicio:null,carrerasHechas:0,sesionesCorridas:[],registros:{},unidades:{},
+      estado={v:3,inicio:null,registros:{},unidades:{},
               descargas:[],ajustes:Object.assign({},AJ_DEF),notas:""};
       migrar(n);
       guardar(true); aplicarTema();
@@ -2626,7 +2770,7 @@ function pintarTodo(){ pintarNav(); pintarFranja(); pintarDescarga(); pintarDia(
     }
     clearTimeout(armado); armado=null;
     const guardados=Object.assign({},estado.ajustes);
-    estado={v:3,inicio:null,carrerasHechas:0,sesionesCorridas:[],registros:{},unidades:{},
+    estado={v:3,inicio:null,registros:{},unidades:{},
             descargas:[],ajustes:guardados,notas:""};
     try{ localStorage.removeItem(CLAVE); }catch(e){}
     guardar(true); fechaActiva=new Date(); pintarTodo();
