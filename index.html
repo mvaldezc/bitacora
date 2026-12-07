@@ -60,15 +60,16 @@
      se desplaza la zona central. La barra de pestañas no está "fijada"
      (position:fixed): es la última fila del diseño, así que no hay nada
      que el iPhone pueda recolocar al cambiar de pestaña.
-     El cuerpo además va clavado a los cuatro bordes: así Safari no puede
-     desplazar la página entera (lo hacía al abrir el teclado o al
-     arrastrar sobre la barra) y dejar la barra a media pantalla. */
+     Safari a veces desplaza la página entera al abrir el teclado; el
+     código de «reacomodar» la devuelve a su sitio. (Clavar el cuerpo con
+     position:fixed lo evitaba, pero en la app instalada dejaba una franja
+     vacía abajo: el alto correcto es el de 100dvh.) */
+  html{background:var(--fondo);}
   html,body{margin:0;padding:0;height:100%;overflow:hidden;overscroll-behavior:none;}
   body{
     background:var(--fondo); color:var(--texto); font-family:var(--cuerpo);
     font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;
-    position:fixed;top:0;right:0;bottom:0;left:0;
-    display:flex;flex-direction:column;
+    display:flex;flex-direction:column;height:100vh;height:100dvh;
     padding-top:env(safe-area-inset-top);box-sizing:border-box;
   }
   #desplaza{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
