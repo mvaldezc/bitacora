@@ -59,12 +59,16 @@
   /* Estructura de app: la página entera mide lo que la pantalla, y solo
      se desplaza la zona central. La barra de pestañas no está "fijada"
      (position:fixed): es la última fila del diseño, así que no hay nada
-     que el iPhone pueda recolocar al cambiar de pestaña. */
-  html,body{margin:0;padding:0;height:100%;overflow:hidden;}
+     que el iPhone pueda recolocar al cambiar de pestaña.
+     El cuerpo además va clavado a los cuatro bordes: así Safari no puede
+     desplazar la página entera (lo hacía al abrir el teclado o al
+     arrastrar sobre la barra) y dejar la barra a media pantalla. */
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;overscroll-behavior:none;}
   body{
     background:var(--fondo); color:var(--texto); font-family:var(--cuerpo);
     font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;
-    display:flex;flex-direction:column;height:100vh;height:100dvh;
+    position:fixed;top:0;right:0;bottom:0;left:0;
+    display:flex;flex-direction:column;
     padding-top:env(safe-area-inset-top);box-sizing:border-box;
   }
   #desplaza{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
@@ -507,7 +511,7 @@
         <p class="nota"><strong style="color:var(--texto)">Cuándo subir de peso:</strong> cuando completes el tope de repeticiones en todas las series <em>dos sesiones seguidas con la misma carga</em>. Una sola vez puede ser un buen día; dos seguidas confirman que esa carga ya es tuya. Entonces sube al siguiente peso que puedas armar y vuelve al número bajo del rango. La bitácora lo vigila y te avisa.</p>
         <p class="nota"><strong style="color:var(--texto)">En ejercicios de tiempo o sin carga:</strong> la misma regla, pero en lugar de kilos se avanza en dificultad: más segundos, más lento al bajar, apoyo más bajo, una pierna en vez de dos.</p>
         <p class="nota"><strong style="color:var(--texto)">Cuánto esfuerzo:</strong> termina cada serie sintiendo que te quedaban 1 o 2 repeticiones. Llegar al fallo no mejora los resultados de forma consistente y suma fatiga. Al terminar la sesión, la bitácora pregunta cuántas te sobraban: es una cuenta, no una impresión, y por eso se puede comparar entre semanas.</p>
-        <p class="nota"><strong style="color:var(--texto)">Las primeras 2–3 semanas:</strong> haz 2 series donde dice 3. Es la forma más sencilla de no estrenar todo el volumen de golpe. La regla de progresión cuenta las series que anotes.</p>
+        <p class="nota"><strong style="color:var(--texto)">Las primeras 2–3 semanas:</strong> haz 2 series donde dice 3. Es la forma más sencilla de no estrenar todo el volumen de golpe. Mientras tanto no toca subir peso: la regla de progresión solo avisa cuando completas el tope en todas las series del plan. Primero sube el volumen, después la carga.</p>
         <p class="nota"><strong style="color:var(--texto)">Serie extra:</strong> después de las series del plan hay una casilla punteada. Si te sientes bien, anota ahí una serie de más y contará para el volumen; si la dejas vacía, no existe. El aviso de subir peso solo mira las series del plan.</p>
         <p class="nota"><strong style="color:var(--texto)">Lo que dice la evidencia:</strong> la guía del American College of Sports Medicine de 2026 pide trabajar cada grupo muscular al menos dos días por semana, 2–3 series por ejercicio, unas 10 series semanales por músculo para que crezca, y progresar de forma gradual. Su mensaje central: el mejor programa es el que vas a hacer, y la constancia gana a la perfección.</p>
       </div>
@@ -714,6 +718,8 @@ const BANCO = {};
   ["abduccion-tumbado-de-lado",      "Abducción tumbado de lado",      "corporal", "reps",   "abductores",      "complementario", "dinamico"],
   ["aduccion-de-cadera-en-maquina",  "Aducción de cadera en máquina",  "maquina",  "reps",   "aductores",       "complementario", "dinamico"],
   ["copenhague-corto",               "Copenhague corto",               "corporal", "seg",    "aductores",       "estabilidad",    "isometrico"],
+  ["aduccion-isometrica-con-balon",  "Aducción isométrica con balón",  "corporal", "seg",    "aductores",       "estabilidad",    "isometrico"],
+  ["copenhague-largo",               "Copenhague largo",               "corporal", "seg",    "aductores",       "estabilidad",    "isometrico"],
 
   ["elevacion-de-talones",           "Elevación de talones",           "maquina",  "reps",   "gemelo",          "complementario", "dinamico"],
   ["elevacion-de-talones-sin-peso",  "Elevación de talones sin peso",  "corporal", "reps",   "gemelo",          "complementario", "dinamico"],
@@ -725,9 +731,11 @@ const BANCO = {};
 
   ["press-de-pecho",                 "Press de pecho",                 "maquina",  "reps",   "pecho",           "principal",      "dinamico"],
   ["press-inclinado-con-mancuernas", "Press inclinado con mancuernas", "mancuerna","reps",   "pecho",           "principal",      "dinamico"],
+  ["press-inclinado-en-maquina",     "Press inclinado en máquina",     "maquina",  "reps",   "pecho",           "principal",      "dinamico"],
   ["flexiones-inclinadas",           "Flexiones inclinadas",           "corporal", "reps",   "pecho",           "principal",      "dinamico"],
   ["flexiones",                      "Flexiones",                      "corporal", "reps",   "pecho",           "complementario", "dinamico"],
   ["aperturas-en-polea",             "Aperturas en polea",             "maquina",  "reps",   "pecho",           "complementario", "dinamico"],
+  ["pec-deck",                       "Pec deck",                       "maquina",  "reps",   "pecho",           "complementario", "dinamico"],
 
   ["jalon-al-pecho",                 "Jalón al pecho",                 "maquina",  "reps",   "espalda",         "principal",      "dinamico"],
   ["remo-sentado-en-polea",          "Remo sentado en polea",          "maquina",  "reps",   "espalda",         "principal",      "dinamico"],
@@ -787,7 +795,8 @@ const FACIL = {
   "abduccion-de-cadera-en-maquina":"abduccion-tumbado-de-lado",
   "hip-thrust-en-maquina":"puente-de-gluteos",
   "elevacion-de-rodillas-colgado":"elevacion-de-rodillas-tumbado",
-  "extension-de-espalda-a-45":"extension-de-espalda-en-el-suelo"
+  "extension-de-espalda-a-45":"extension-de-espalda-en-el-suelo",
+  "copenhague-corto":"aduccion-isometrica-con-balon"
 };
 
 const GRUPOS = {
@@ -1130,6 +1139,11 @@ const TECNICA = {
   e:"Empuja hacia arriba y ligeramente hacia adentro. Baja controlado hasta sentir estiramiento en el pecho.",
   x:"Inclinar demasiado el banco, con lo que pasa a ser un press de hombros, o bajar tanto que el hombro quede forzado.",
   n:"Anota el peso de una sola mancuerna."},
+"press-inclinado-en-maquina":{
+  m:"Ajusta el asiento para que las manijas queden a la altura de la parte alta del pecho, un poco por debajo de la clavícula. Espalda y cabeza apoyadas, pies firmes.",
+  e:"Empuja hacia arriba y al frente sin bloquear los codos del todo, y vuelve despacio hasta notar el estiramiento en el pecho.",
+  x:"Asiento demasiado bajo, que deja las manijas a la altura de los hombros y convierte el ejercicio en un press de hombros. O despegar la espalda del respaldo para empujar más.",
+  n:"Trabaja lo mismo que el press inclinado con mancuernas, con el recorrido guiado: no hay que equilibrar el peso y se prepara más rápido. En el gimnasio también se le llama press inclinado convergente o Hammer. Anota el peso de la pila o, si es de discos, el total de los dos lados."},
 "elevaciones-laterales":{
   m:"De pie, mancuernas ligeras a los costados, codos apenas doblados.",
   e:"Sube los brazos hacia los lados hasta la altura del hombro, como si vertieras agua de una jarra. Baja en tres segundos.",
@@ -1145,6 +1159,11 @@ const TECNICA = {
   e:"Abre los brazos hacia atrás y hacia los lados hasta que queden en línea con el cuerpo. Vuelve despacio, sin dejar que el peso te jale.",
   x:"Juntar los omóplatos y convertirlo en un remo, o doblar los codos. El movimiento sale del hombro, no de la espalda.",
   n:"Trabaja la parte de atrás del hombro de forma muy directa. Sirve para cambiar por la elevación en Y o el face pull; el face pull cuida además los rotadores, así que conviene no quitarlo siempre. Anota el peso de un lado. Sin dos poleas: un brazo a la vez, o con banda elástica."},
+"pec-deck":{
+  m:"Ajusta el asiento para que las manijas o almohadillas queden a la altura del pecho. Espalda apoyada en el respaldo, codos apenas doblados.",
+  e:"Junta los brazos por delante del pecho, aprieta un segundo y abre despacio hasta que los brazos queden en línea con el cuerpo.",
+  x:"Dejar que los brazos se vayan más atrás de la línea del cuerpo al abrir: ahí se carga la parte de delante del hombro, no el pecho.",
+  n:"Trabaja lo mismo que las aperturas en polea, con el recorrido guiado. Útil cuando las poleas están ocupadas. Anota el peso que marca la pila."},
 "face-pull":{
   m:"Polea a la altura de la cara, cuerda sujeta con las dos manos y las palmas enfrentadas.",
   e:"Tira hacia la frente separando las manos, terminando con los codos altos y los nudillos apuntando hacia atrás.",
@@ -1285,6 +1304,16 @@ const TECNICA = {
   e:"Empuja la rodilla contra el banco y sube la cadera hasta que el cuerpo quede recto. Sostén y respira.",
   x:"Dejar que la cadera se hunda o rote. En cuanto pase, la serie terminó.",
   n:"Suele dar agujetas fuertes en el interior del muslo las primeras veces. Empieza con 10–15 s aunque parezca poco."},
+"aduccion-isometrica-con-balon":{
+  m:"Boca arriba con las rodillas dobladas y los pies apoyados. Un balón, un cojín firme o una toalla bien enrollada entre las rodillas.",
+  e:"Aprieta el balón con las rodillas con fuerza firme pero sin dolor y sostén. Respira normal durante todo el tiempo.",
+  x:"Aguantar la respiración o apretar tanto que duela en la ingle. Debe sentirse como esfuerzo del muslo, no como pinchazo.",
+  n:"Versión fácil del Copenhague: trabaja los mismos músculos sin cargar el peso del cuerpo. Es el ejercicio con el que se empieza cuando la ingle está sensible."},
+"copenhague-largo":{
+  m:"Como el corto, pero con la pierna de arriba estirada y apoyada en el banco por el tobillo o la parte baja de la pierna, no por la rodilla.",
+  e:"Empuja contra el banco y sube la cadera hasta que el cuerpo quede recto. Sostén y respira.",
+  x:"Pasar a esta versión antes de dominar la corta. Con la pierna estirada la palanca es mucho más larga y la ingle recibe bastante más carga.",
+  n:"Versión difícil del Copenhague. Úsala cuando sostengas el corto con buena posición en todo el tiempo objetivo dos sesiones seguidas."},
 "abduccion-tumbado-de-lado":{
   m:"Tumbado de lado con las piernas estiradas y alineadas con el tronco, la cabeza apoyada en el brazo.",
   e:"Sube la pierna de arriba hasta un palmo y medio con el pie mirando al frente, y bájala despacio.",
@@ -1482,17 +1511,6 @@ function senales(){
   const altas=Object.keys(estado.registros).filter(f=>dentro(f,14)&&estado.registros[f].esfuerzo>=3);
   if(limite.length<2 && altas.length>=5)
     s.push(altas.length+" de tus sesiones de los últimos 14 días terminaron sin margen o con una sola repetición de sobra.");
-  let bajando=0;
-  idsConHistorial().forEach(id=>{
-    const h=Object.keys(estado.registros).sort().filter(f=>{
-      const e=estado.registros[f].gim&&estado.registros[f].gim[id]; return e&&e.kg>0 && dentro(f,21);
-    });
-    if(h.length>=2){
-      const u=estado.registros[h[h.length-1]].gim[id].kg, p=estado.registros[h[h.length-2]].gim[id].kg;
-      if(u<p) bajando++;
-    }
-  });
-  if(bajando>=2) s.push(bajando+" ejercicios bajaron de peso respecto a la sesión anterior. Una vez es ruido; varios a la vez suele ser fatiga acumulada.");
   return s;
 }
 
@@ -1634,6 +1652,22 @@ function guardar(inmediato){
 }
 ["pagehide","blur"].forEach(ev=>window.addEventListener(ev,()=>{clearTimeout(pendiente);escribir();}));
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden"){clearTimeout(pendiente);escribir();} });
+
+/* Safari en iPhone desplaza la página entera para dejar visible el campo
+   donde escribes, y a veces no la regresa al cerrar el teclado: la barra
+   de abajo queda subida. Al soltar un campo, y cuando el teclado se
+   cierra, se devuelve la página a su sitio. Lo de dentro no se mueve. */
+function reacomodar(){
+  const a=document.activeElement;
+  if(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+  if(window.scrollY || window.scrollX) window.scrollTo(0,0);
+  if(document.documentElement.scrollTop) document.documentElement.scrollTop=0;
+  if(document.body.scrollTop) document.body.scrollTop=0;
+}
+document.addEventListener("focusout",()=>setTimeout(reacomodar,60));
+if(window.visualViewport) window.visualViewport.addEventListener("resize",()=>setTimeout(reacomodar,60));
+window.addEventListener("pageshow",reacomodar);
+window.addEventListener("orientationchange",()=>setTimeout(reacomodar,300));
 
 /* ============ Temporizador de descanso ============
    Su estado vive fuera del DOM, así que sobrevive a cada redibujado. */
@@ -1781,12 +1815,23 @@ function idEfectivo(it, fecha){
 /* Alternativas para sustituir: mismo grupo muscular y misma forma de
    medir (repeticiones, segundos o metros), para que la prescripción
    siga teniendo sentido. */
+/* La alternativa más parecida, cuando hay una clara: sale justo después
+   de la versión fácil. */
+const PARECIDO = {
+  "press-inclinado-con-mancuernas":"press-inclinado-en-maquina",
+  "aperturas-en-polea":"pec-deck",
+  "elevaciones-laterales":"elevaciones-laterales-en-polea",
+  "curl-femoral-sentado":"curl-femoral-en-maquina",
+  "hip-thrust-en-maquina":"puente-de-gluteos-con-peso",
+  "copenhague-corto":"copenhague-largo"
+};
 function alternativas(id){
-  const e=ejDe(id), f=FACIL[id];
+  const e=ejDe(id), f=FACIL[id], pa=PARECIDO[id];
   /* Primero las del mismo tipo (un principal se sustituye mejor por otro
      principal), después el resto; dentro de cada grupo, por nombre. */
   const resto=Object.keys(BANCO).filter(k=>k!==id && k!==f && BANCO[k].grupo===e.grupo && BANCO[k].tipo===e.tipo)
-    .sort((a,b)=>((BANCO[a].prop===e.prop?0:1)-(BANCO[b].prop===e.prop?0:1)) ||
+    .sort((a,b)=>((a===pa?0:1)-(b===pa?0:1)) ||
+                 ((BANCO[a].prop===e.prop?0:1)-(BANCO[b].prop===e.prop?0:1)) ||
                  BANCO[a].nombre.localeCompare(BANCO[b].nombre,"es"));
   return f ? [f].concat(resto) : resto;
 }
@@ -1811,11 +1856,11 @@ function ultimaNota(id, antesDe){
 
 /* ============ Progresión: dos sesiones seguidas al tope ============
    Una sesión al tope puede ser un buen día; dos seguidas con la misma
-   carga confirman que esa carga ya es tuya. Mientras haces 2 series
-   donde dice 3 (las primeras semanas), cuentan las que anotes. */
+   carga confirman que esa carga ya es tuya. Cuenta solo si completas
+   todas las series del plan: con 2 donde dice 3 todavía no toca subir. */
 function alTope(e, series, rMax){
   const s=((e&&e.series)||[]).slice(0,series).filter(x=>x>0);
-  return s.length>=Math.min(series,2) && s.every(x=>x>=rMax);
+  return s.length>=series && s.every(x=>x>=rMax);
 }
 function mismaCarga(a,b){ return (a.kg||0)===(b.kg||0); }
 
@@ -2011,7 +2056,6 @@ function bandaDescarga(){
   if(n>=8) return '<div class="banda descarga"><strong>Van '+n+' semanas sin descarga.</strong> Ocho es el techo que conviene no pasar entrenando cinco días por semana. Marca esta semana o la próxima como descarga.</div>';
   if(s.length>=2) return '<div class="banda alerta"><strong>Dos señales de fatiga acumulada.</strong><br>· '+s.join('<br>· ')+'<br>Con dos o más a la vez, adelanta la descarga en vez de esperar al calendario.</div>';
   if(n>=6) return '<div class="banda descarga"><strong>Llevas '+n+' semanas desde la última descarga.</strong> Es la ventana habitual para meter una. Si te sientes bien puedes estirarla una o dos semanas más, pero no mucho más.</div>';
-  if(s.length===1) return '<div class="banda alerta"><strong>Una señal para vigilar.</strong> '+s[0]+' Con una sola no hace falta cambiar nada; si aparece una segunda, descarga.</div>';
   return "";
 }
 
